@@ -67,7 +67,7 @@ p{margin:0}
 .banner strong{font-weight:600}
 .banner .list{display:flex;flex-direction:column;gap:2px;min-width:0}
 
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border-top:1px solid var(--line);
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);background:var(--surface);border-top:1px solid var(--line);
   padding:4px max(6px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
 .nav button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 1px 6px;font-size:10.5px;font-weight:600;color:var(--muted);border-radius:8px;position:relative;min-width:0}
 .nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -400,6 +400,7 @@ table.t thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:600}
   <div id="needBanner" class="banner" hidden></div>
 
   <nav class="nav" aria-label="Sections">
+    <button type="button" data-tab="today" id="nav-today"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6"/></svg><span>Today</span><span class="badge" id="todayBadge" hidden>0</span></button>
     <button type="button" data-tab="production" id="nav-production"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2.5h6"/></svg><span>Production</span><span class="badge" id="navBadge" hidden>0</span></button>
     <button type="button" data-tab="measure" id="nav-measure"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3M7.5 15h9"/></svg><span>Measure</span></button>
     <button type="button" data-tab="orders" id="nav-orders" hidden><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span>Orders</span></button>
@@ -407,6 +408,27 @@ table.t thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:600}
     <button type="button" data-tab="money" id="nav-money"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.8 0 2.4 5 1.2 5 3.6 0 1.1-1.1 1.8-2.5 1.8-1.2 0-2.2-.5-2.6-1.3M12 6.5V8m0 8v1.5"/></svg><span>Money</span></button>
     <button type="button" data-tab="summary" id="nav-summary"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Summary</span></button>
   </nav>
+
+  <!-- TODAY -->
+  <section class="tab" id="tab-today" hidden>
+    <div class="card">
+      <div class="cardhead"><h2 id="todayTitle">Today</h2><button type="button" class="btn small" data-tab="reserve" data-to="chatCard">+ Add chat order</button></div>
+      <div class="tiles" id="todayTiles"></div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h2>Pickups and deliveries</h2><span class="pill" id="todayCount"></span></div>
+      <p class="muted small">Waiting orders for today, plus any that are late. Tap the check when you hand one over.</p>
+      <div id="todayList"></div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h2>Coming up</h2></div>
+      <div id="todayNext"></div>
+    </div>
+    <div class="card">
+      <div class="cardhead"><h2>Who still owes you</h2><span class="pill warn" id="todayOweTot" hidden></span></div>
+      <div id="todayOwes"></div>
+    </div>
+  </section>
 
   <!-- PRODUCTION -->
   <section class="tab" id="tab-production" hidden>
@@ -620,7 +642,18 @@ table.t thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:600}
     </div>
     <div class="tiles" id="resTiles"></div>
 
-    <div class="card">
+    <div class="card" id="chatCard">
+      <div class="cardhead"><h2>Add a chat order</h2></div>
+      <p class="muted small">Paste the order a customer sent you on Messenger. Desk fills in the New order form below so you only check it and save.</p>
+      <div class="form">
+        <div class="field wide"><label for="ccName">Customer name</label><input id="ccName" maxlength="60" placeholder="Name on Messenger" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="ccText">Their message</label><textarea id="ccText" rows="7" style="width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical" placeholder="Hi Culture Co.! I'd like to pre-order:&#10;• 2× Flavored Yogurt 500g (Strawberry)&#10;Day: Friday, December 11&#10;House pickup"></textarea></div>
+      <div class="actions"><button type="button" class="btn" data-act="ccfill">Fill the order form</button><button type="button" class="btn small quiet" data-act="ccpaste">Paste from clipboard</button></div>
+      <p class="muted small" id="ccStatus"></p>
+    </div>
+
+    <div class="card" id="newResCard">
       <h2>New order</h2>
       <form id="resForm" autocomplete="off" style="display:flex;flex-direction:column;gap:12px">
         <div class="form">
@@ -1427,9 +1460,88 @@ function renderSummary(){
   $('sumMoney').innerHTML='<h3>Cash for the month</h3><div class="tiles">'+tile(money(coll),'Collected')+tile(money(sales-coll),'Still to collect',sales-coll>0?'neg':'')+tile(money(ex),'Expenses')+tile(money(coll-ex),'Profit',coll-ex>0?'pos':coll-ex<0?'neg':'')+'</div>';
 }
 
+/* ---------- today ---------- */
+function renderToday(){
+  if(!$('tab-today'))return;
+  var today=ymd(new Date()),saved={a:resAdd,e:resEdit,m:resMove};
+  resAdd=resEdit=resMove=null;
+  var due=rEntries(mem.reservations.filter(function(r){return r.status==='reserved'&&r.date<=today;})).sort(function(a,b){return a.lines[0].date<b.lines[0].date?-1:a.lines[0].date>b.lines[0].date?1:0;});
+  var next=rEntries(mem.reservations.filter(function(r){return r.status==='reserved'&&r.date>today;}));
+  var totOf=function(g){return sum(g.lines,function(l){return l.qty*l.price;});};
+  var dueTot=sum(due,totOf),late=due.filter(function(g){return g.lines[0].date<today;}).length,dels=due.filter(function(g){return g.lines.some(function(l){return l.delivery;});}).length;
+  var owed=sum(mem.orders.filter(function(o){return !o.paid;}),function(o){return o.qty*o.price;});
+  $('todayTitle').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  $('todayTiles').innerHTML=tile(due.length,'To hand over'+(late?' ('+late+' late)':''),late?'neg':'')+tile(dels,'Deliveries')+tile(money(dueTot),'To collect today')+tile(money(owed),'Still owed',owed>0?'neg':'');
+  $('todayCount').textContent=due.length?due.length+(due.length===1?' order':' orders'):'';
+  $('todayList').innerHTML=due.length?'<div class="resgroup"><ul class="list">'+due.map(function(g){return resRow(g);}).join('')+'</ul></div>':emptyBox('Nothing to hand over today.','<button type="button" class="btn small quiet" data-tab="reserve" data-to="chatCard">Add a chat order</button>');
+  var byDay={};next.forEach(function(g){var d=g.lines[0].date;(byDay[d]=byDay[d]||[]).push(g);});
+  var days=Object.keys(byDay).sort().slice(0,3);
+  $('todayNext').innerHTML=days.length?'<ul class="list">'+days.map(function(d){var gs=byDay[d],pcs=sum(gs,function(g){return sum(g.lines,piecesOf);});return '<li><div class="main"><strong>'+esc(longDate(d))+'</strong><span class="muted small">'+gs.length+(gs.length===1?' order, ':' orders, ')+pcs+' pcs · '+esc(gs.map(function(g){return g.lines[0].customer;}).slice(0,4).join(', '))+(gs.length>4?' and more':'')+'</span></div><div class="side"><span class="amt">'+money(sum(gs,totOf))+'</span></div></li>';}).join('')+'</ul>':emptyBox('No upcoming orders yet.');
+  $('todayOwes').innerHTML=$('anOwes')?$('anOwes').innerHTML:'';
+  $('todayOweTot').hidden=!(owed>0);$('todayOweTot').textContent=money(owed);
+  var b=$('todayBadge');b.hidden=!due.length;b.textContent=due.length;
+  resAdd=saved.a;resEdit=saved.e;resMove=saved.m;
+}
+
+/* ---------- add a chat order: read the message a customer sent on Messenger ---------- */
+function ccNorm(t){return String(t||'').toLowerCase().replace(/\(.*?\)/g,' ').replace(/@/g,' ').replace(/[^a-z0-9]+/g,' ').trim();}
+function ccProduct(txt){
+  var n=ccNorm(txt),best=null;
+  S.products.forEach(function(p){var k=ccNorm(p.name);if(k===n)best=p;});
+  if(!best)S.products.forEach(function(p){var k=ccNorm(p.name);if(!best&&(k.indexOf(n)===0||n.indexOf(k)===0))best=p;});
+  if(!best)S.products.forEach(function(p){var t=ccNorm(String(p.name).replace(/@.*$/,''));if(!best&&t&&n.indexOf(t)===0)best=p;});
+  return best;
+}
+function ccFlavors(txt){
+  var o={};String(txt||'').split(',').forEach(function(part){var m=/^\s*(.+?)\s*(?:[x×]\s*(\d+))?\s*$/i.exec(part);if(m&&m[1])o[m[1].trim()]=(o[m[1].trim()]||0)+(m[2]?Number(m[2]):1);});
+  return o;
+}
+function ccDate(txt){
+  var t=String(txt||'').trim(),now=new Date(),today=ymd(now);
+  if(/^today/i.test(t))return today;
+  if(/^tomorrow/i.test(t))return ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()+1));
+  var md=t.replace(/^[a-z]+,\s*/i,''),d=new Date(md+' '+now.getFullYear());
+  if(isNaN(d))return '';
+  if(ymd(d)<ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-30)))d.setFullYear(d.getFullYear()+1);
+  return ymd(d);
+}
+function ccParse(text){
+  var out={items:[],unknown:[],date:'',mode:'',spot:'',addr:''};
+  String(text||'').split(/\r?\n/).forEach(function(raw){
+    var line=raw.trim();if(!line)return;
+    var m=/^[•*\-–]?\s*(?:(\d+)\s*sets?\s*of\s*(\d+)|(\d+)\s*[x×])\s+(.+?)\s*(?:\(([^)]*)\))?\s*$/i.exec(line);
+    if(m){
+      var p=ccProduct(m[4]);if(!p){out.unknown.push(line.replace(/^[•*\-–]\s*/,''));return;}
+      var set=!!m[1],qty=Number(set?m[1]:m[3]),it={product:p.name,qty:qty,price:num(p.price)};
+      if(num(p.packQty)>1)it.pack=num(p.packQty);
+      if(m[5]){var fl=ccFlavors(m[5]);if(!set){var ks=Object.keys(fl);if(ks.length===1){fl={};fl[ks[0]]=qty;}}it.flavors=fl;}
+      out.items.push(it);return;
+    }
+    var d=/^(?:day|date)\s*:\s*(.+)$/i.exec(line);if(d){out.date=ccDate(d[1]);return;}
+    var dl=/^delivery(?:\s*to)?\s*:?\s*(.*)$/i.exec(line);if(dl){out.mode='delivery';out.addr=dl[1].replace(/\(my address\)/i,'').trim();return;}
+    var pk=/^(office|house)\s+pickup/i.exec(line);if(pk){out.mode='pickup';out.spot=pk[1].charAt(0).toUpperCase()+pk[1].slice(1).toLowerCase()+' pickup';}
+  });
+  return out;
+}
+function ccFill(){
+  var name=$('ccName').value.trim(),r=ccParse($('ccText').value),st=$('ccStatus');
+  if(!r.items.length){st.textContent='No items found. Paste the whole message, or type the order into the form below.';toast('No items found in that message.');return;}
+  $('rCustomer').value=name;
+  if(r.date){var sel=$('rDate'),has=[].some.call(sel.options,function(o){return o.value===r.date;});if(!has){var op=document.createElement('option');op.value=r.date;op.textContent=longDate(r.date);sel.appendChild(op);}sel.value=r.date;}
+  $('rMode').value=r.mode==='delivery'?'delivery':'pickup';$('rFee').value='';syncMode('r');
+  $('rNote').value=[r.spot,r.addr?'Address: '+r.addr:''].filter(Boolean).join(' · ');
+  rcart=[];r.items.forEach(function(it){addLine(rcart,it);});
+  $('rProduct').value='';$('rQty').value=1;$('rPrice').value='';FL.r={};renderFlv('r');overConfirm=false;
+  renderResCart();
+  st.textContent='Filled in '+r.items.length+(r.items.length===1?' item':' items')+(r.date?' for '+longDate(r.date):'')+'.'+(r.unknown.length?' Not matched, add by hand: '+r.unknown.join('; ')+'.':'')+(name?'':' Add the customer name before saving.');
+  $('newResCard').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){(name?$('rGo'):$('rCustomer')).focus({preventScroll:true});},400);
+  toast('Check the order, then tap Save order.');
+}
+
 function renderAll(){
   invCache=null;yogCache=null;renderInventory();renderYogInventory();
-  renderStrip();renderBanners();renderMeasure();renderProduction();renderOrders();renderMoney();renderSummary();renderAnalytics();renderBrand();renderReserve();renderAllExtras();
+  renderStrip();renderBanners();renderMeasure();renderProduction();renderOrders();renderMoney();renderSummary();renderAnalytics();renderBrand();renderReserve();renderAllExtras();renderToday();
   document.querySelectorAll('.cur').forEach(function(e){e.textContent=CUR;});
 }
 
@@ -2556,7 +2668,7 @@ function exportReservations(){
 }
 
 /* ---------- tabs ---------- */
-var TABS=['production','measure','orders','reserve','money','summary'];
+var TABS=['today','production','measure','orders','reserve','money','summary'];
 function show(tab){
   if(tab==='orders')tab='reserve';
   if(TABS.indexOf(tab)<0)tab='production';
@@ -2622,6 +2734,7 @@ document.addEventListener('click',function(e){
   if(t.dataset.tab){show(t.dataset.tab);if(t.dataset.to){var tg=$(t.dataset.to);if(tg)setTimeout(function(){tg.scrollIntoView({behavior:'smooth',block:'start'});},30);}return;}
   if(t.dataset.del){armDelete(t);return;}
   var a=t.dataset.act,id=t.dataset.id;
+  if(t.closest('#tab-today')&&/^(reditopen|raddopen|rmoveopen)$/.test(a)){show('reserve');}
   if(a==='toggle'){var b=mem.batches.find(function(x){return x.id===id;});if(b){var ti=Number(t.dataset.i),nb=Object.assign({},b,{done:b.steps.map(function(s,i){return i===ti?!(b.done&&b.done[i]):!!(b.done&&b.done[i]);})});var stx=stepTimes(b)[ti];if(stx&&stx.manual&&!stx.set&&nb.done[ti]){nb.at=Object.assign({},b.at||{});nb.at[ti]=Date.now();}put('batches',nb);}}
   else if(a==='skipstart'){S.skipStart=t.dataset.day;saveSettings();renderAll();toast('Start reminder skipped for that day.');}
   else if(a==='nostrain'){var bn2=mem.batches.find(function(x){return x.id===id;});if(bn2){put('batches',skipStrain(bn2));toast('No straining. This batch now counts as regular yogurt in liters.');}}
@@ -2675,6 +2788,8 @@ document.addEventListener('click',function(e){
   else if(a==='exp-summary')exportSummary();
   else if(a==='exp-res')exportReservations();
   else if(a==='rconvert')convertRes(id);
+  else if(a==='ccfill')ccFill();
+  else if(a==='ccpaste'){if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(function(t){$('ccText').value=t;}).catch(function(){toast('Paste it into the box instead.');});else toast('Paste it into the box instead.');}
   else if(a==='rundo')undoRes(id);
   else if(a==='rcancel')cancelRes(id);
   else if(a==='rpaid')resPaid(id);
@@ -2947,6 +3062,7 @@ $('resForm').addEventListener('submit',function(e){
   $('rMode').value='pickup';$('rFee').value='';
   rcart=[];overConfirm=false;batchManual=false;
   $('rCustomer').value='';$('rNote').value='';$('rProduct').value='';$('rQty').value=1;$('rPrice').value='';FL.r={};renderFlv('r');
+  $('ccName').value='';$('ccText').value='';$('ccStatus').textContent='';
   updateHints();renderAll();renderResCart();
   toast(same?'Added to '+same.lines[0].customer+'\'s order for '+dateLabel(date).toLowerCase():'Order saved for '+dateLabel(date).toLowerCase());
 });
@@ -3622,7 +3738,7 @@ $('eDate').value=ymd(new Date());
 
 lsLoad();
 renderAll();
-show(TABS.indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'production');
+show(TABS.indexOf(location.hash.slice(1))>=0?location.hash.slice(1):'today');
 })();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
