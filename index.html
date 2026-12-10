@@ -37,7 +37,7 @@ h2{font-size:clamp(36px,5.4vw,60px);letter-spacing:-.01em}
 h3{font-size:26px}
 p{margin:0}
 .lead{font-size:19px;color:var(--ink-2);max-width:32em}
-.hide{display:none!important}
+.hide,[hidden]{display:none!important}
 section{padding:110px 0}
 
 /* buttons */
@@ -60,12 +60,9 @@ section{padding:110px 0}
 .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--forest);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav nav a:hover{color:var(--forest)}
 .nav nav a:hover::after{transform:scaleX(1)}
-.cartbtn{position:relative}
-.cartbtn .n{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rose);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
-.cartbtn .n.on{transform:scale(1)}
 .bump{animation:bump .45s var(--ease)}
 @keyframes bump{40%{transform:scale(1.25)}}
-@media (max-width:820px){.nav nav{display:none}.cartbtn{margin-left:auto}}
+@media (max-width:820px){.nav nav{display:none}.nav .chatlink{margin-left:auto}}
 
 /* hero */
 .hero{position:relative;overflow:clip;min-height:100vh;padding:120px 0 80px;display:flex;align-items:center;background:
@@ -148,7 +145,6 @@ section{padding:110px 0}
 .prod .offtag{position:absolute;right:16px;top:16px;background:#8f2f48;color:#fff;font-weight:800;font-size:13px;padding:7px 14px;border-radius:999px}
 .setnote{font-size:14px;font-weight:700;color:#a52a4a;margin-top:10px}
 .setnote.ok{color:var(--forest)}
-.step button:disabled{opacity:.35;cursor:not-allowed}
 .pref{font-size:14px;color:var(--ink-2);margin:-8px 0 14px}
 .pref a{color:var(--forest);font-weight:700}
 .day.full{opacity:.6}
@@ -179,11 +175,6 @@ section{padding:110px 0}
 .sw{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(36,51,31,.18)}
 .flv .fn{font-weight:700;flex:1}
 .flv .fp{color:var(--ink-2);font-size:15px;min-width:50px;text-align:right}
-.step{display:flex;align-items:center;gap:6px}
-.step button{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--sage-2);background:#fff;color:var(--forest);font:700 18px/1 var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
-.step button:hover{border-color:var(--forest)}
-.step button.add{background:var(--forest);border-color:var(--forest);color:var(--milk)}
-.step output{min-width:20px;text-align:center;font-weight:800}
 @media (max-width:860px){.menu{grid-template-columns:1fr}}
 
 /* story */
@@ -212,7 +203,11 @@ section{padding:110px 0}
 .spot .days span.on{background:var(--forest);color:var(--milk)}
 .spot a.btn{align-self:flex-start;margin-top:6px}
 @media (max-width:760px){.spots{grid-template-columns:1fr}.spot iframe{height:220px}}
-.seg button:disabled{opacity:.45;cursor:not-allowed}
+.chat{background:var(--paper)}
+.chat-card{max-width:720px;margin:0 auto;text-align:center;background:var(--milk);border:1px solid var(--line);border-radius:32px;padding:56px 28px}
+.chat-card img{width:64px;margin:0 auto 14px}
+.chat-card .lead{margin:16px auto 26px}
+.chat-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative;counter-reset:s}
 .steps li{counter-increment:s;background:var(--milk);border-radius:28px;padding:32px;border:1px solid var(--line)}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--forest);color:var(--milk);font:400 24px var(--serif);margin-bottom:22px}
@@ -231,48 +226,9 @@ section{padding:110px 0}
 .care svg{flex:none}
 @media (max-width:860px){.band{grid-template-columns:1fr}.band .ph{aspect-ratio:4/3}.band .txt{padding:48px 24px}}
 
-/* order */
-.order{background:var(--milk)}
-.order-grid{display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:start}
-.panel{background:#fff;border-radius:28px;padding:32px;border:1px solid var(--line)}
-.panel h3{margin-bottom:20px}
-label{display:block;font-weight:700;font-size:15px;margin:18px 0 7px}
-.panel > label:first-of-type{margin-top:0}
-input,textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--milk);color:var(--ink);font:16px var(--sans);transition:border-color .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--forest)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg button{padding:14px;border:1.5px solid var(--line);border-radius:16px;background:var(--milk);color:var(--ink);font:700 15px var(--sans);cursor:pointer;transition:all .2s}
-.seg button[aria-pressed="true"]{border-color:var(--forest);background:var(--forest);color:var(--milk)}
-.summary{position:sticky;top:96px}
-.summary .row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px}
-.summary .row span:first-child{color:var(--ink-2)}
-.summary .total{border-top:1.5px solid var(--line);margin-top:10px;padding-top:14px;font-weight:800;font-size:19px}
-.summary .total span:first-child{color:var(--ink)}
 .empty{color:var(--ink-2);font-size:15px}
-.err{color:#a52a4a;font-size:14px;font-weight:700;min-height:1.4em;margin-top:10px}
 .note{font-size:14px;color:var(--ink-2);margin-top:12px}
-.confirm{max-width:640px;margin:0 auto}
-.cfgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
-.cfgrid div{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
-.cfl{font-size:13px;color:var(--ink-2);font-weight:600}
-.cfbtns{display:flex;gap:10px;margin-top:22px}
-.cfbtns .btn{flex:1;justify-content:center}
-@media (max-width:520px){.cfgrid{grid-template-columns:1fr}.cfbtns{flex-direction:column-reverse}}
-.done{text-align:center;padding:56px 28px;max-width:640px;margin:0 auto}
-.done img{width:72px;margin:0 auto 12px;animation:float 4s ease-in-out infinite}
-.done .q{font-family:var(--serif);font-size:110px;line-height:1;color:var(--forest);margin:6px 0}
-.done .code{display:inline-block;font-weight:800;font-size:22px;letter-spacing:.08em;background:var(--blush);color:var(--forest);padding:10px 18px;border-radius:14px;margin:8px 0 18px}
-@media (max-width:920px){.order-grid{grid-template-columns:1fr}.summary{position:static}}
 
-/* track */
-.track{background:var(--paper)}
-.track .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.track form{display:flex;gap:10px;margin-top:26px}
-.track input{flex:1}
-.status{display:flex;gap:6px;margin:16px 0}
-.status i{flex:1;height:6px;border-radius:3px;background:var(--sage-2)}
-.status i.on{background:var(--forest)}
-@media (max-width:860px){.track .wrap{grid-template-columns:1fr;gap:24px}}
 
 /* faq */
 .faq{border-top:1px solid var(--line)}
@@ -295,25 +251,6 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
 @media (max-width:700px){footer .wrap{grid-template-columns:1fr}footer .links{justify-content:flex-start}}
 
 /* order status banner */
-.obanner{position:fixed;left:12px;right:12px;top:86px;z-index:35;max-width:620px;margin:0 auto;background:var(--milk);border:1.5px solid var(--forest);border-radius:20px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -20px rgba(47,70,48,.55);transform:translateY(-20px);opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .45s}
-.obanner.show{transform:none;opacity:1;pointer-events:auto}
-.obanner .dotx{width:12px;height:12px;border-radius:50%;flex:none;background:var(--sage)}
-.obanner.ok .dotx{background:var(--forest)}
-.obanner.bad .dotx{background:var(--rose)}
-.obanner p{flex:1;font-size:15px;margin:0;color:var(--ink)}
-.obanner p b{color:var(--forest)}
-.obanner a{font-weight:800;color:var(--forest);font-size:14px;white-space:nowrap}
-.obanner button{border:0;background:none;font-size:22px;line-height:1;color:var(--ink-2);cursor:pointer;padding:4px 6px}
-/* cart bar */
-.bar{position:fixed;left:12px;right:12px;bottom:14px;z-index:30;max-width:540px;margin:0 auto;background:var(--forest);color:var(--milk);border-radius:999px;padding:8px 8px 8px 24px;display:flex;align-items:center;gap:12px;box-shadow:0 20px 44px -16px rgba(47,70,48,.7);transform:translateY(160%);transition:transform .45s var(--ease)}
-.bar.show{transform:none}
-.menu-next{margin-top:36px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:22px 26px;border-radius:24px;background:var(--milk);border:1px solid var(--sage-2)}
-.menu-next p{margin:0;font-size:16px;color:var(--ink-2)}
-.menu-next p b{color:var(--forest);font-size:18px}
-.menu-next .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
-@media (max-width:520px){.menu-next{padding:20px}.menu-next .btn{width:100%;justify-content:center}}
-.bar .t{flex:1;font-size:15px}
-.bar b{font-size:18px}
 
 /* scroll reveal */
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -334,9 +271,9 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Culture Co. home"><img src="img/mark.png" alt=""><span class="bname">Culture Co.</span></a>
     <nav aria-label="Main">
-      <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#how">How it works</a><a href="#pickup">Pickup</a><a href="#track">Track order</a><a href="#faq">FAQ</a>
+      <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#how">How it works</a><a href="#pickup">Pickup</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="btn small cartbtn" href="#menu" id="cartBtn">Pre-order<span class="n" id="cartN">0</span></a>
+    <a class="btn small chatlink" href="#order" id="navChat">Message us</a>
   </div>
 </header>
 
@@ -347,8 +284,8 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
       <div>
         <div class="annc" id="annc" hidden><span class="ico" aria-hidden="true">&#128227;</span><div><b>Announcement</b><p id="anncText"></p></div></div>
         <h1 id="heroTitle"><span class="ln"><span>Naturally</span></span><span class="ln"><span>cultured.</span></span><span class="ln"><span>Naturally</span></span><span class="ln"><span>good.</span></span></h1>
-        <p class="lead fade d1" id="heroLead">Cultured yogurt and milk drinks, made fresh in small batches and delivered on our delivery days. Pre-order and we'll set yours aside.</p>
-        <div class="ctas fade d2"><a class="btn" href="#menu">Start your pre-order</a><a class="btn line" href="#track">Track my order</a></div>
+        <p class="lead fade d1" id="heroLead">Cultured yogurt and milk drinks, made fresh in small batches and delivered on our delivery days. Message us to pre-order and we'll set yours aside.</p>
+        <div class="ctas fade d2"><a class="btn chatlink" href="#order">Message us to order</a><a class="btn line" href="#menu">See the menu</a></div>
       </div>
       <div class="dial-wrap fade d1" aria-hidden="true">
         <span class="ring two"></span><span class="ring"></span>
@@ -375,11 +312,10 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
   <section id="menu" aria-labelledby="menuTitle">
     <div class="wrap">
       <div class="sec-head rv">
-        <div><h2 id="menuTitle">The menu</h2><p class="lead">Tap + to add to your pre-order. Everything is made to order and subject to availability.</p></div>
+        <div><h2 id="menuTitle">The menu</h2><p class="lead">Everything is made to order and subject to availability. See what's left for each delivery day, then message us to order.</p></div>
       </div>
       <div class="menu" id="menuList"></div>
-      <div class="menu-next" id="menuNext" aria-live="polite"><p id="mnText">Add items above to start your pre-order.</p><a class="btn" href="#order" id="mnGo" aria-disabled="true">Continue to order form</a></div>
-    </div>
+          </div>
   </section>
 
   <!-- STORY -->
@@ -398,10 +334,10 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
   <section class="how" id="how" aria-labelledby="howTitle">
     <img class="wm" src="img/logo.png" alt="">
     <div class="wrap">
-      <div class="sec-head rv"><div><h2 id="howTitle">How pre-orders work</h2><p class="lead">We only make what's ordered, so every tub and bottle is fresh.</p></div></div>
+      <div class="sec-head rv"><div><h2 id="howTitle">How to order</h2><p class="lead">We only make what's ordered, so every tub and bottle is fresh.</p></div></div>
       <ol class="steps">
-        <li class="rv"><h3>Pre-order online</h3><p>Everything is pre-order. Pick your flavors and a delivery day, then pickup or delivery. Order by 5 PM the day before. You get a queue number and an order code right away.</p></li>
-        <li class="rv d-1"><h3>We confirm your date</h3><p>We deliver on the days shown at the top of the page. We check what's left and confirm your date. Track it anytime with your code.</p></li>
+        <li class="rv"><h3>Message us</h3><p>Send us a message on Messenger with what you want, your delivery day, and pickup or delivery. Order by 5 PM the day before.</p></li>
+        <li class="rv d-1"><h3>We confirm your order</h3><p>We deliver on the days shown at the top of the page. We check what's left and reply in the chat to confirm your order and date.</p></li>
         <li class="rv d-2"><h3>Pickup or delivery</h3><p>We'll let you know when it's ready. Pickup is free: at our office on Mon, Wed and Fri from 8 AM to 5 PM, or at our house on Mon, Wed, Fri, Sat and Sun from 7 AM to 7 PM. Delivery adds ₱20.</p></li>
       </ol>
     </div>
@@ -410,7 +346,7 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
   <!-- PICKUP SPOTS -->
   <section id="pickup" aria-labelledby="pickupTitle">
     <div class="wrap">
-      <div class="sec-head rv"><div><h2 id="pickupTitle">Where to pick up</h2><p class="lead">Pickup is free. Choose your spot when you order, and we'll message you when it's ready.</p></div></div>
+      <div class="sec-head rv"><div><h2 id="pickupTitle">Where to pick up</h2><p class="lead">Pickup is free. Tell us your spot when you message us, and we'll let you know when it's ready.</p></div></div>
       <div class="spots">
         <article class="spot rv">
           <iframe title="Map to Culture Co. office pickup" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=6.744836,125.363372&amp;z=16&amp;output=embed"></iframe>
@@ -441,97 +377,16 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
     </div>
   </div>
 
-  <!-- ORDER -->
-  <section class="order" id="order" aria-labelledby="orderTitle">
+  <!-- ORDER BY CHAT -->
+  <section class="chat" id="order" aria-labelledby="orderTitle">
     <div class="wrap">
-      <div class="sec-head rv"><div><h2 id="orderTitle">Your pre-order</h2><p class="lead">Check your items, add your details and send it in.</p></div></div>
-      <div class="order-grid" id="orderGrid">
-        <div class="panel">
-          <h3>Your details</h3>
-          <label for="name">Name</label>
-          <input id="name" autocomplete="name" maxlength="80">
-          <label for="phone">Philippine mobile number</label>
-          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="0917 123 4567" aria-describedby="phoneHelp">
-          <p class="note" id="phoneHelp" style="margin-top:6px">Philippine numbers only, starting with 09 or +63. We'll text or call to confirm your order.</p>
-          <label for="fb">Messenger name (optional)</label>
-          <input id="fb" maxlength="80" placeholder="Name on Facebook">
-          <label id="fLabel">Pickup or delivery</label>
-          <div class="seg" role="group" aria-labelledby="fLabel">
-            <button type="button" id="fPick" aria-pressed="true">Pickup</button>
-            <button type="button" id="fDel" aria-pressed="false">Delivery +₱20</button>
-          </div>
-          <div id="spotWrap">
-            <label id="sLabel">Pickup spot</label>
-            <div class="seg" role="group" aria-labelledby="sLabel">
-              <button type="button" id="sOffice" aria-pressed="true">Office</button>
-              <button type="button" id="sHouse" aria-pressed="false">House</button>
-            </div>
-            <p class="note" id="spotNote" style="margin-top:6px">Office: Mon, Wed, Fri, 8 AM to 5 PM. House: Mon, Wed, Fri, Sat, Sun, 7 AM to 7 PM. <a href="#pickup">See maps</a></p>
-          </div>
-          <div id="addrWrap" class="hide">
-            <label for="addr">Delivery address</label>
-            <textarea id="addr" rows="2" maxlength="300"></textarea>
-          </div>
-          <label for="notes">Notes (optional)</label>
-          <input id="notes" maxlength="300" placeholder="e.g. call when outside">
-        </div>
-        <div class="panel summary">
-          <h3>Summary</h3>
-          <label for="daySel" style="margin-top:0">Delivery or pickup day</label>
-          <select id="daySel" class="daysel"></select>
-          <p class="note" style="margin:6px 0 14px">Everything is pre-order. We deliver and hand over pickups on our delivery days only. Order by 5 PM the day before.</p>
-          <b id="prefBatch" hidden></b>
-          <div id="lines"></div>
-          <button class="btn" id="submit" style="width:100%;margin-top:22px" disabled>Continue</button>
-          <div class="err" id="oErr" role="alert"></div>
-          <p class="note">All items are pre-order and subject to availability.</p>
-        </div>
-      </div>
-      <div class="panel confirm hide" id="confirm" aria-labelledby="cfTitle">
-        <h3 id="cfTitle">Confirm your pre-order</h3>
-        <p class="note" style="margin:6px 0 18px">Check everything below, then confirm to send it to us.</p>
-        <div class="cfgrid">
-          <div><span class="cfl">Name</span><b id="cfName"></b></div>
-          <div><span class="cfl">Mobile number</span><b id="cfPhone"></b></div>
-          <div id="cfFbWrap"><span class="cfl">Messenger</span><b id="cfFb"></b></div>
-          <div><span class="cfl" id="cfModeL">Pickup</span><b id="cfMode"></b></div>
-          <div><span class="cfl">Delivery day</span><b id="cfBatch"></b></div>
-          <div id="cfNotesWrap"><span class="cfl">Notes</span><b id="cfNotes"></b></div>
-        </div>
-        <div class="summary" id="cfLines" style="position:static;margin-top:18px"></div>
-        <div class="cfbtns">
-          <button type="button" class="btn line" id="cfBack">Edit details</button>
-          <button type="button" class="btn" id="cfGo">Confirm pre-order</button>
-        </div>
-        <div class="err" id="cfErr" role="alert"></div>
-        <p class="note">All items are pre-order and subject to availability. We'll confirm your date.</p>
-      </div>
-      <div class="panel done hide" id="done" aria-live="polite">
+      <div class="chat-card rv">
         <img src="img/mark.png" alt="">
-        <p>Pre-order sent. Your queue number is</p>
-        <div class="q" id="dQueue">#1</div>
-        <p>Order code</p>
-        <div class="code" id="dCode"></div>
-        <p class="note" style="max-width:30em;margin:0 auto 22px">Screenshot or save this code. Use it below to see your date and status.</p>
-        <button class="btn line" id="again">Place another order</button>
+        <h2 id="orderTitle">Message us to order</h2>
+        <p class="lead">Tell us what you'd like, which delivery day, and pickup or delivery. We'll reply to confirm your order and total.</p>
+        <div class="chat-btns" id="chatBtns"></div>
+        <p class="note">Order by 5 PM the day before. Delivery adds ₱20. Pickup is free.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- TRACK -->
-  <section class="track" id="track" aria-labelledby="trackTitle">
-    <div class="wrap">
-      <div class="rv">
-        <h2 id="trackTitle">Track your order</h2>
-        <p class="lead" style="margin-top:14px">Enter the code you got when you ordered.</p>
-        <form id="trackForm">
-          <label for="code" class="hide">Order code</label>
-          <input id="code" placeholder="CC-XXXXXX" autocapitalize="characters" autocomplete="off">
-          <button class="btn" type="submit">Check</button>
-        </form>
-        <div class="err" id="tErr" role="alert"></div>
-      </div>
-      <div id="tResult" aria-live="polite"></div>
     </div>
   </section>
 
@@ -547,16 +402,11 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
 <footer>
   <div class="wrap">
     <img class="logo" src="img/logo-cream.png" alt="Culture Co. Naturally cultured. Naturally good.">
-    <div class="links" id="footLinks"><a href="#menu">Menu</a><a href="#menu">Pre-order</a><a href="#track">Track order</a><a href="#faq">FAQ</a></div>
+    <div class="links" id="footLinks"><a href="#menu">Menu</a><a href="#order">Order</a><a href="#faq">FAQ</a></div>
     <small>Made fresh in small batches. Keep refrigerated. Do not freeze.</small>
   </div>
 </footer>
 
-<div class="obanner" id="obanner" role="status"><span class="dotx" aria-hidden="true"></span><p id="obText"></p><a href="#track" id="obView">View</a><button type="button" id="obClose" aria-label="Hide order status">×</button></div>
-<div class="bar" id="bar" aria-live="polite">
-  <div class="t"><span id="count">0 items</span> · <b id="sum">₱0</b></div>
-  <a class="btn light small" href="#order">Review order</a>
-</div>
 
 <script type="module">
 /* =====================================================================
@@ -565,7 +415,7 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding
    re-upload index.html. Photos live in the img folder.
    ===================================================================== */
 const SITE = {
-  heroText: "Cultured yogurt and milk drinks, made fresh in small batches and delivered on our delivery days. Pre-order and we'll set yours aside.",
+  heroText: "Cultured yogurt and milk drinks, made fresh in small batches and delivered on our delivery days. Message us to pre-order and we'll set yours aside.",
   storyText: [
     "Culture Co. is homemade. Every tub of cultured yogurt, Greek yogurt and cultured milk drink, in plain, strawberry and blueberry, is made in our home kitchen.",
     "We still work an 8 to 5 office job, so the yogurt is made and packed in the evenings, in small batches for what's already pre-ordered.",
@@ -583,13 +433,13 @@ const SITE = {
 
   faq: [
     ["When do you deliver?", "On the delivery days shown near the top of the page. Order by 5 PM the day before (weekend days stay open the evening before); when we have stock in the fridge you can also order for today until 5 PM. Each delivery day has a limited number of tubs, bottles and cups, shown near the top of the page."],
-    ["When will I know my date?", "After you order, we confirm your pickup or delivery date. Check anytime with your order code in Track your order."],
-    ["Where do I pick up my order?", "Two spots: our office on Mon, Wed and Fri from 8 AM to 5 PM, or our house on Mon, Wed, Fri, Sat and Sun from 7 AM to 7 PM. Choose your spot when you order, and see the maps under Pickup."],
+    ["How do I order?", "Send us a message on Messenger with your items, delivery day, and pickup or delivery. We'll reply to confirm your order, date and total."],
+    ["Where do I pick up my order?", "Two spots: our office on Mon, Wed and Fri from 8 AM to 5 PM, or our house on Mon, Wed, Fri, Sat and Sun from 7 AM to 7 PM. Tell us your spot when you message us, and see the maps under Pickup."],
     ["How much is delivery?", "Delivery adds ₱20 to your order. Pickup is free."],
     ["How do the sets of 3 work?", "Drinks and minis come in sets of 3 for ₱100. Mix any flavors in a set, for example 2 strawberry and 1 blueberry."],
     ["How do I store it?", "Keep refrigerated. Do not freeze."],
     ["Can I get my order on another day?", "We only deliver and hand over pickups on our delivery days, and everything is pre-order. If something comes up on our side, we'll message you and move your order to the next day that works."],
-    ["What if a day is sold out?", "Pick another day, or send your order anyway and we'll suggest the next day with room."]
+    ["What if a day is sold out?", "Pick another day, or message us anyway and we'll suggest the next day with room."]
   ]
 };
 
@@ -642,8 +492,7 @@ const sizeOf = n => (/@\s*(.+)$/.exec(n) || [,""])[1].trim();
 const photoOf = n => PHOTOS.find(([re]) => re.test(n)) || PHOTOS.at(-1);
 const flavColor = f => FLAVOR_COLORS[f] || "#efeee6";
 
-let shop = FALLBACK_SHOP, live = false, selBatch = "", fulfilment = "pickup", store;
-const cart = {};          // key "p<i>" or "p<i>|Flavor" -> pieces (tubs, bottles or cups)
+let shop = FALLBACK_SHOP, live = false, selBatch = "", store;
 
 function fallbackBatches(){
   const out = [], d = new Date(), names = { 1: "Mon delivery", 3: "Wed delivery", 5: "Fri delivery" };
@@ -675,19 +524,12 @@ function leftFor(p){            // pieces left for the chosen day, or Infinity i
 }
 const poolOf = p => !p.greek && Number(p.kg) > 0;
 function poolL(){ const b = batchOf(selBatch); return b && typeof b.yogL === "number" ? b.yogL : null; }
-const poolUsed = () => shop.products.reduce((a, p, i) => a + (poolOf(p) ? usedOf(i) * p.kg : 0), 0);
-function poolRoom(p){            // pieces of p that still fit in the liters left, or Infinity
+function poolRoom(p){            // pieces of p that fit in the liters left, or Infinity
   const L = poolL(); if (L == null || !poolOf(p)) return Infinity;
-  return Math.max(0, Math.floor((L - poolUsed()) / p.kg + 1e-9));
+  return Math.max(0, Math.floor(L / p.kg + 1e-9));
 }
-const usedOf = i => Object.keys(cart).filter(k => k === "p"+i || k.startsWith("p"+i+"|")).reduce((a,k) => a + cart[k], 0);
 
 /* ---------- data ---------- */
-function makeCode(){
-  const c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = "CC-";
-  for (const x of crypto.getRandomValues(new Uint32Array(6))) s += c[x % c.length];
-  return s;
-}
 async function firebaseStore(){
   const V = "10.12.2";
   const { initializeApp } = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
@@ -695,20 +537,6 @@ async function firebaseStore(){
   const db = fs.getFirestore(initializeApp(firebaseConfig));
   return {
     watchShop(cb){ return fs.onSnapshot(fs.doc(db,"public","shop"), s => cb(s.exists() ? s.data() : null), () => cb(null)); },
-    async createOrder(data){
-      const id = makeCode();
-      const qRef = fs.doc(db,"meta","queue"), oRef = fs.doc(db,"orders",id);
-      const queueNumber = await fs.runTransaction(db, async t => {
-        const s = await t.get(qRef);
-        const n = s.exists() ? s.data().next : 1;
-        s.exists() ? t.update(qRef,{ next: n+1 }) : t.set(qRef,{ next: 2 });
-        t.set(oRef, { ...data, queueNumber: n, status: "pending", batchId: null, createdAt: fs.serverTimestamp() });
-        return n;
-      });
-      return { id, queueNumber };
-    },
-    async getOrder(id){ const s = await fs.getDoc(fs.doc(db,"orders",id)); return s.exists() ? s.data() : null; },
-    watchOrder(id, cb){ return fs.onSnapshot(fs.doc(db,"orders",id), s => cb(s.exists() ? s.data() : null), () => cb(undefined)); }
   };
 }
 
@@ -724,6 +552,11 @@ function renderContent(){
   if (SITE.facebookLink) links.push(`<a href="${esc(SITE.facebookLink)}" target="_blank" rel="noopener">Facebook</a>`);
   if (SITE.instagramLink) links.push(`<a href="${esc(SITE.instagramLink)}" target="_blank" rel="noopener">Instagram</a>`);
   $("footLinks").insertAdjacentHTML("beforeend", links.join(""));
+  const chat = [];
+  if (SITE.messengerLink) chat.push(`<a class="btn" href="${esc(SITE.messengerLink)}" target="_blank" rel="noopener">Message us on Messenger</a>`);
+  if (SITE.instagramLink) chat.push(`<a class="btn line" href="${esc(SITE.instagramLink)}" target="_blank" rel="noopener">Message us on Instagram</a>`);
+  $("chatBtns").innerHTML = chat.join("");
+  if (SITE.messengerLink) for (const a of document.querySelectorAll("a.chatlink")){ a.href = SITE.messengerLink; a.target = "_blank"; a.rel = "noopener"; }
   if (SITE.messengerLink) $("askWrap").innerHTML = `<p class="lead" style="margin:16px 0 22px">Still have a question? Send us a message.</p><a class="btn" href="${esc(SITE.messengerLink)}" target="_blank" rel="noopener">Message us on Messenger</a>`;
 }
 
@@ -737,8 +570,7 @@ function renderAnnounce(){
 function renderBatches(){
   const list = batches().slice(0, 3);
   if (!list.length){ $("days").innerHTML = `<p class="empty">New delivery days will be posted soon.</p>`; return; }
-  const all = batches().slice(0, 6);
-  if (!all.some(b => b.date === selBatch)) selBatch = (list.find(b => Object.values(b.left || {}).some(v => v > 0) || !Object.keys(b.left || {}).length) || list[0]).date;
+  if (!list.some(b => b.date === selBatch)) selBatch = (list.find(b => Object.values(b.left || {}).some(v => v > 0) || !Object.keys(b.left || {}).length) || list[0]).date;
   $("days").innerHTML = list.map(b => {
     const rows = shop.products.filter(p => !p.off && b.left && typeof b.left[p.name] === "number");
     const total = rows.reduce((a,p) => a + b.left[p.name], 0);
@@ -758,43 +590,21 @@ function renderBatches(){
   $("boardNote").textContent = batches().some(b => typeof b.yogL === "number")
     ? "Tap a day to see what's left. Tubs, drinks and minis share the same fresh yogurt, so it's one or the other: ordering tubs lowers the drinks and minis left, and the other way around."
     : "Everything is made to order. Tap a day to see what's left for it.";
-  $("prefBatch").textContent = selBatch ? fmtShort(selBatch) : "—";
-  const ds = $("daySel");
-  if (document.activeElement !== ds){
-    ds.innerHTML = all.map(b => `<option value="${b.date}">${esc(fmtDay(b.date) + ", " + fmtDate(b.date))}</option>`).join("");
-    ds.value = selBatch;
-  }
 }
-function pickDay(d){
-  selBatch = d;
-  // trim the cart to what's left for this day
-  shop.products.forEach((p, i) => { let over = usedOf(i) - leftFor(p); if (over > 0) for (const k of Object.keys(cart).filter(k => k === "p"+i || k.startsWith("p"+i+"|")).reverse()){ const t = Math.min(cart[k], over); cart[k] -= t; over -= t; } });
-  renderBatches(); renderMenu(); update();
-}
+function pickDay(d){ selBatch = d; renderBatches(); renderMenu(); }
 $("days").addEventListener("click", e => { const b = e.target.closest("button[data-date]"); if (b) pickDay(b.dataset.date); });
-$("daySel").addEventListener("change", e => { pickDay(e.target.value); e.target.blur(); });
 
 /* ---------- menu ---------- */
-function stepper(key, label, val, canAdd){
-  return `<div class="step">
-    <button type="button" data-k="${esc(key)}" data-d="-1" aria-label="Remove one ${esc(label)}" ${val ? "" : "disabled"}>−</button>
-    <output>${val}</output>
-    <button type="button" class="add" data-k="${esc(key)}" data-d="1" aria-label="Add one ${esc(label)}" ${canAdd ? "" : "disabled"}>+</button>
-  </div>`;
-}
 function renderMenu(){
   $("menuList").innerHTML = shop.products.map((p, i) => {
-    const [, src, alt] = photoOf(p.name), used = usedOf(i), room = poolRoom(p), left = Math.min(leftFor(p), used + room), canAdd = used < Math.min(left, 60);
+    const [, src, alt] = photoOf(p.name), left = Math.min(leftFor(p), poolRoom(p));
     const unit = isSet(p) ? (/drink/i.test(p.name) ? "bottles" : "cups") : "tubs";
-    const stock = p.off ? `<span class="soldout">Not available right now</span>` : left === Infinity ? "" : left <= 0 ? `<span class="soldout">Sold out for ${esc(fmtShort(selBatch))}</span>` : `<span class="leftn">${left - used} ${unit} left for ${esc(fmtShort(selBatch))}</span>`;
-    let rows;
-    if (p.flavored && p.flavors.length){
-      rows = p.flavors.map(f => `<div class="flv"><span class="sw" style="background:${flavColor(f)}"></span><span class="fn">${esc(f)}</span>${isSet(p) ? "" : `<span class="fp">${peso(p.price)}</span>`}${stepper(`p${i}|${f}`, `${title(p.name)} ${f}`, cart[`p${i}|${f}`] || 0, canAdd)}</div>`).join("");
-    } else {
-      rows = `<div class="flv"><span class="fn">${isSet(p) ? "Pieces" : "Quantity"}</span><span class="fp">${peso(p.price)}</span>${stepper(`p${i}`, title(p.name), cart[`p${i}`] || 0, canAdd)}</div>`;
-    }
-    const shareNote = !p.off && poolOf(p) && poolL() != null && left !== Infinity ? `<p class="setnote" style="color:var(--ink-2);font-weight:500">Made from the same yogurt as our ${p.kg >= 0.3 ? "drinks and minis" : "tubs"}, so ordering either lowers what's left of both.</p>` : "";
-    const setNote = isSet(p) ? (() => { const r = used % p.packQty; return r ? `<p class="setnote">Add ${p.packQty - r} more to finish a set of ${p.packQty}.</p>` : used ? `<p class="setnote ok">${used / p.packQty} set${used / p.packQty === 1 ? "" : "s"} of ${p.packQty}, ${peso(used / p.packQty * p.price)}</p>` : ""; })() : "";
+    const stock = p.off ? `<span class="soldout">Not available right now</span>` : left === Infinity ? "" : left <= 0 ? `<span class="soldout">Sold out for ${esc(fmtShort(selBatch))}</span>` : `<span class="leftn">${left} ${unit} left for ${esc(fmtShort(selBatch))}</span>`;
+    const rows = p.flavored && p.flavors.length
+      ? p.flavors.map(f => `<div class="flv"><span class="sw" style="background:${flavColor(f)}"></span><span class="fn">${esc(f)}</span>${isSet(p) ? "" : `<span class="fp">${peso(p.price)}</span>`}</div>`).join("")
+      : `<div class="flv"><span class="fn">${isSet(p) ? `Set of ${p.packQty}` : "Price"}</span><span class="fp">${peso(p.price)}</span></div>`;
+    const shareNote = !p.off && poolOf(p) && poolL() != null && left !== Infinity ? `<p class="setnote" style="color:var(--ink-2);font-weight:500">Made from the same yogurt as our ${p.kg >= 0.3 ? "drinks and minis" : "tubs"}, so ordering either lowers what's left of the other.</p>` : "";
+    const setNote = isSet(p) ? `<p class="setnote">${peso(p.price)} for a set of ${p.packQty}. Mix any flavors in a set.</p>` : "";
     return `<article class="prod rv ${i % 2 ? "d-1" : ""} in${p.off ? " off" : ""}">
       <div class="ph"><img src="${src}" alt="${esc(alt)}" loading="lazy">${isSet(p) && !p.off ? `<span class="deal">${p.packQty} for ${peso(p.price)}, mix flavors</span>` : ""}${p.off ? `<span class="offtag">Unavailable</span>` : ""}</div>
       <div class="body">
@@ -806,213 +616,6 @@ function renderMenu(){
     </article>`;
   }).join("");
 }
-$("menuList").addEventListener("click", e => {
-  const b = e.target.closest("button[data-k]"); if (!b || b.disabled) return;
-  const k = b.dataset.k, d = +b.dataset.d;
-  cart[k] = Math.max(0, (cart[k] || 0) + d);
-  if (d > 0) bump();
-  const y = scrollY; renderMenu(); update(); scrollTo(0, y);
-  const again = document.querySelector(`button[data-k="${CSS.escape(k)}"][data-d="${d}"]`);
-  if (again && !again.disabled) again.focus(); else document.querySelector(`button[data-k="${CSS.escape(k)}"]`)?.focus();
-});
-function bump(){ const el = $("cartN"); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
-
-/* ---------- cart ---------- */
-function calc(){
-  const items = [], problems = []; let subtotal = 0, pieces = 0;
-  shop.products.forEach((p, i) => {
-    const used = usedOf(i); if (!used) return;
-    pieces += used;
-    if (isSet(p)){
-      if (used % p.packQty) problems.push(`${title(p.name)}: add ${p.packQty - used % p.packQty} more to finish a set of ${p.packQty}.`);
-      const sets = Math.floor(used / p.packQty);
-      if (sets){
-        const flavors = {}; p.flavors.forEach(f => { if (cart[`p${i}|${f}`]) flavors[f] = cart[`p${i}|${f}`]; });
-        const it = { product: p.name, qty: sets, price: p.price, pack: p.packQty };
-        if (Object.keys(flavors).length) it.flavors = flavors;
-        items.push(it); subtotal += sets * p.price;
-      }
-    } else if (p.flavored && p.flavors.length){
-      p.flavors.forEach(f => { const q = cart[`p${i}|${f}`]; if (q){ items.push({ product: p.name, qty: q, price: p.price, flavors: { [f]: q } }); subtotal += q * p.price; } });
-    } else {
-      items.push({ product: p.name, qty: used, price: p.price }); subtotal += used * p.price;
-    }
-    const left = leftFor(p); if (p.off) problems.push(`${title(p.name)} is not available right now. Please remove it.`); else if (used > left) problems.push(`${title(p.name)}: only ${left} left for ${fmtShort(selBatch)}.`);
-  });
-  const L = poolL(); if (L != null && poolUsed() > L + 1e-9) problems.push(`Cups and drinks together are more than we have for ${fmtShort(selBatch)}. Remove a few and try again.`);
-  if (items.length && selBatch && !batchOf(selBatch)) problems.push(`Orders for ${fmtShort(selBatch)} closed at 5 PM. Pick another day.`);
-  const fee = fulfilment === "delivery" && items.length ? Number(shop.deliveryFee ?? 20) : 0;
-  return { items, problems, subtotal, fee, total: subtotal + fee, pieces };
-}
-const lineText = it => `${it.pack ? `${it.qty} set${it.qty === 1 ? "" : "s"} of ${it.pack}` : `${it.qty}×`} ${title(it.product)} ${sizeOf(it.product)}${it.flavors ? ` (${Object.entries(it.flavors).map(([f,n]) => n > 1 ? `${f} ×${n}` : f).join(", ")})` : ""}`;
-let orderInView = false;
-function update(){
-  if (typeof setSpot === "function") setSpot(spot);
-  const c = calc();
-  $("count").textContent = `${c.pieces} item${c.pieces === 1 ? "" : "s"}`;
-  $("sum").textContent = peso(c.total);
-  $("cartN").textContent = c.pieces; $("cartN").classList.toggle("on", c.pieces > 0);
-  $("mnGo").setAttribute("aria-disabled", c.pieces ? "false" : "true");
-  $("mnText").innerHTML = c.pieces ? `<b>${c.pieces} item${c.pieces === 1 ? "" : "s"} · ${peso(c.total)}</b><br>${c.problems.length ? esc(c.problems[0]) : "Next, add your details and confirm."}` : "Add items above to start your pre-order.";
-  $("bar").classList.toggle("show", c.pieces > 0 && !orderInView);
-  $("submit").disabled = !c.items.length || c.problems.length > 0;
-  $("lines").innerHTML = c.pieces ? `
-    ${c.items.map(i => `<div class="row"><span>${esc(lineText(i))}</span><span>${peso(i.qty * i.price)}</span></div>`).join("")}
-    ${c.fee ? `<div class="row"><span>Delivery</span><span>${peso(c.fee)}</span></div>` : ""}
-    <div class="row total"><span>Total</span><span>${peso(c.total)}</span></div>
-    ${c.problems.map(p => `<p class="err" style="min-height:0">${esc(p)}</p>`).join("")}`
-    : `<p class="empty">No items yet. Add some from the <a href="#menu">menu</a>.</p>`;
-}
-new IntersectionObserver(es => { orderInView = es[0].isIntersecting; update(); }, { threshold: .1 }).observe($("order"));
-
-/* office pickup is Mon/Wed/Fri only; other days switch to the house */
-let spot = "office";
-const officeOk = () => !selBatch || [1,3,5].includes(new Date(selBatch + "T00:00").getDay());
-function setSpot(v){
-  if (v === "office" && !officeOk()) v = "house";
-  spot = v;
-  $("sOffice").setAttribute("aria-pressed", v === "office");
-  $("sHouse").setAttribute("aria-pressed", v === "house");
-  $("sOffice").disabled = !officeOk();
-  $("spotNote").firstChild.textContent = officeOk() ? "Office: Mon, Wed, Fri, 8 AM to 5 PM. House: Mon, Wed, Fri, Sat, Sun, 7 AM to 7 PM. " : "Office pickup is Mon, Wed and Fri only, so this day is house pickup. ";
-}
-$("sOffice").onclick = () => setSpot("office");
-$("sHouse").onclick = () => setSpot("house");
-const spotName = () => spot === "office" ? "Office pickup" : "House pickup";
-function setFulfilment(v){
-  fulfilment = v;
-  $("spotWrap").classList.toggle("hide", v !== "pickup");
-  $("fPick").setAttribute("aria-pressed", v === "pickup");
-  $("fDel").setAttribute("aria-pressed", v === "delivery");
-  $("addrWrap").classList.toggle("hide", v !== "delivery");
-  update();
-}
-$("fPick").onclick = () => setFulfilment("pickup");
-$("fDel").onclick = () => setFulfilment("delivery");
-
-/* ---------- send order: details -> confirm -> send ---------- */
-const phDigits = v => String(v || "").replace(/\D/g, "");
-const phValid = v => { const raw = String(v || "").trim(), d = phDigits(raw); if (/[^0-9+\s\-()]/.test(raw)) return false; if (raw.startsWith("+") && !raw.startsWith("+63")) return false; return /^(09\d{9}|639\d{9})$/.test(d); };
-const phNice = v => { const d = phDigits(v), l = d.startsWith("63") ? "0" + d.slice(2) : d; return `${l.slice(0,4)} ${l.slice(4,7)} ${l.slice(7)}`; };
-function details(){
-  return { name: $("name").value.trim(), phone: $("phone").value.trim(), fb: $("fb").value.trim(),
-    addr: $("addr").value.trim(), notes: $("notes").value.trim() };
-}
-function showStep(step){
-  $("orderGrid").classList.toggle("hide", step !== "form");
-  $("confirm").classList.toggle("hide", step !== "confirm");
-  $("done").classList.toggle("hide", step !== "done");
-  const el = step === "form" ? $("orderGrid") : $(step);
-  el.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-}
-$("phone").addEventListener("input", () => { const el = $("phone"), v = el.value.replace(/[^0-9+\s\-]/g, "").replace(/(?!^)\+/g, ""); if (v !== el.value) el.value = v; if ($("oErr").textContent && phValid($("phone").value)) $("oErr").textContent = ""; });
-$("submit").onclick = () => {
-  const c = calc(), d = details();
-  $("oErr").textContent = "";
-  if (!c.items.length){ $("oErr").textContent = "Add something from the menu first."; return; }
-  if (c.problems.length){ $("oErr").textContent = c.problems[0]; return; }
-  if (!d.name){ $("oErr").textContent = "Add your name."; $("name").focus(); return; }
-  if (!d.phone){ $("oErr").textContent = "Add your mobile number so we can confirm your order."; $("phone").focus(); return; }
-  if (!phValid(d.phone)){ $("oErr").textContent = "Enter a Philippine mobile number, like 0917 123 4567 or +63 917 123 4567."; $("phone").focus(); return; }
-  if (fulfilment === "delivery" && !d.addr){ $("oErr").textContent = "Add your delivery address."; $("addr").focus(); return; }
-  const del = fulfilment === "delivery";
-  $("cfName").textContent = d.name;
-  $("cfPhone").textContent = phNice(d.phone);
-  $("cfFb").textContent = d.fb; $("cfFbWrap").classList.toggle("hide", !d.fb);
-  $("cfModeL").textContent = del ? "Delivery to" : "Pickup";
-  $("cfMode").textContent = del ? d.addr : spotName() + " (free)";
-  $("cfBatch").textContent = selBatch ? fmtShort(selBatch) : "Next available";
-  $("cfNotes").textContent = d.notes; $("cfNotesWrap").classList.toggle("hide", !d.notes);
-  $("cfLines").innerHTML = c.items.map(i => `<div class="row"><span>${esc(lineText(i))}</span><span>${peso(i.qty * i.price)}</span></div>`).join("")
-    + (c.fee ? `<div class="row"><span>Delivery</span><span>${peso(c.fee)}</span></div>` : "")
-    + `<div class="row total"><span>Total</span><span>${peso(c.total)}</span></div>`;
-  $("cfErr").textContent = "";
-  showStep("confirm");
-};
-$("cfBack").onclick = () => showStep("form");
-$("cfGo").onclick = async () => {
-  const c = calc(), d = details();
-  $("cfErr").textContent = "";
-  if (!c.items.length || c.problems.length || !d.name || !phValid(d.phone)){ showStep("form"); $("submit").click(); return; }
-  if (!store){ $("cfErr").textContent = "Still connecting. Wait a moment and confirm again."; return; }
-  $("cfGo").disabled = true; $("cfBack").disabled = true; $("cfGo").textContent = "Sending…";
-  try {
-    const notes = [fulfilment === "pickup" ? spotName() : "", d.fb ? `Messenger: ${d.fb}` : "", d.notes].filter(Boolean).join(" · ");
-    const r = await store.createOrder({ name: d.name, contact: phNice(d.phone), fulfilment, address: fulfilment === "delivery" ? d.addr : "",
-      notes, items: c.items, subtotal: c.subtotal, deliveryFee: c.fee, total: c.total,
-      preferredBatch: selBatch || null });
-    if (SITE.orderAlertTopic) fetch("https://ntfy.sh/" + encodeURIComponent(SITE.orderAlertTopic), { method: "POST",
-      headers: { "Title": `New pre-order #${r.queueNumber}`, "Tags": "bell", "Click": location.origin + location.pathname.replace(/[^/]*$/, "") + "desk.html#reserve" },
-      body: `${d.name.split(" ")[0]} · ${c.pieces} item${c.pieces === 1 ? "" : "s"} · ${peso(c.total)} · ${fulfilment === "delivery" ? "Delivery" : "Pickup"}${selBatch ? " for " + new Date(selBatch + "T00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : ""}` }).catch(() => {});
-    $("dQueue").textContent = "#" + r.queueNumber; $("dCode").textContent = r.id; $("code").value = r.id;
-    try { localStorage.setItem("cc_last", r.id); } catch {}
-    watch(r.id, true);
-    for (const k in cart) delete cart[k]; renderMenu(); update();
-    showStep("done");
-  } catch(e){
-    console.error(e);
-    $("cfErr").textContent = "Your pre-order didn't go through. Check your connection and confirm again.";
-  }
-  $("cfGo").disabled = false; $("cfBack").disabled = false; $("cfGo").textContent = "Confirm pre-order";
-};
-$("again").onclick = () => { $("done").classList.add("hide"); $("confirm").classList.add("hide"); $("orderGrid").classList.remove("hide"); location.hash = "#menu"; };
-
-/* ---------- track ---------- */
-const STEPS = ["pending","approved","ready","completed"];
-const STATUS = { pending:"Waiting for confirmation", approved:"Confirmed", assigned:"Confirmed", ready:"Ready for pickup or out for delivery", completed:"Completed", cancelled:"Not confirmed" };
-function renderTrack(code, o){
-  const st = o.status === "assigned" ? "approved" : o.status, at = STEPS.indexOf(st), del = o.fulfilment === "delivery";
-  const info = st === "pending"
-    ? `<p>We'll confirm your batch and ${del ? "delivery" : "pickup"} date soon. This page updates by itself when we do.${o.preferredBatch ? ` You asked for ${esc(fmtShort(o.preferredBatch))}.` : ""}</p>`
-    : st === "cancelled" ? `<p>${o.wasApproved ? "Sorry, we had to cancel this order." : "We couldn't fit this order in."} ${SITE.messengerLink ? `<a href="${esc(SITE.messengerLink)}" target="_blank" rel="noopener">Message us</a> to pick another day.` : ""}</p>`
-    : `${o.rescheduledAt && st === "approved" ? `<p><b>Your order was moved to a new day.</b> The new date is below.</p>` : ""}<p><b>${del ? "Delivery" : "Pickup"} date:</b> ${o.date ? esc(fmtDay(o.date) + ", " + fmtDate(o.date)) : "To be confirmed"}</p>`;
-  $("tResult").innerHTML = `<div class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3>${esc(st === "cancelled" && o.wasApproved ? "Cancelled" : st === "approved" && o.rescheduledAt ? "Confirmed, new date" : (STATUS[o.status] || o.status))}</h3><b>#${o.queueNumber}</b></div>
-    ${st === "cancelled" ? "" : `<div class="status" aria-hidden="true">${STEPS.map((_,i) => `<i class="${i <= at ? "on" : ""}"></i>`).join("")}</div>`}
-    ${info}
-    <div class="summary" style="margin-top:12px;position:static">
-      ${(o.items||[]).map(i => `<div class="row"><span>${esc(i.product ? lineText(i) : `${i.qty}× ${i.name}`)}</span></div>`).join("")}
-      ${o.deliveryFee ? `<div class="row"><span>Delivery</span><span>${peso(o.deliveryFee)}</span></div>` : ""}
-      <div class="row total"><span>Total</span><span>${peso(o.total)}</span></div>
-    </div></div>`;
-}
-function bannerFor(o){
-  if (!o) return;
-  const st = o.status === "assigned" ? "approved" : o.status, del = o.fulfilment === "delivery";
-  const when = o.date ? `${del ? "delivery" : "pickup"} ${fmtShort(o.date)}` : o.batchId ? fmtShort(o.batchId) : "";
-  const txt = st === "pending" ? `Order <b>#${o.queueNumber}</b> sent. Waiting for confirmation.`
-    : st === "approved" && o.rescheduledAt ? `Order <b>#${o.queueNumber}</b> was moved${when ? ` to ${esc(when)}` : ""}.`
-    : st === "approved" ? `Order <b>#${o.queueNumber}</b> is confirmed${when ? `: ${esc(when)}` : ""}.`
-    : st === "ready" ? `Order <b>#${o.queueNumber}</b> is ready${del ? " and on its way" : " for pickup"}.`
-    : st === "completed" ? `Order <b>#${o.queueNumber}</b> is completed. Thank you!`
-    : o.wasApproved ? `Order <b>#${o.queueNumber}</b> was cancelled. Tap View for details.`
-    : `Order <b>#${o.queueNumber}</b> couldn't be confirmed. Tap View for details.`;
-  let seen = ""; try { seen = localStorage.getItem("cc_seen") || ""; } catch {}
-  const key = `${o.queueNumber}:${st}:${o.date || ""}`;
-  $("obText").innerHTML = txt;
-  $("obanner").classList.toggle("ok", ["approved","ready","completed"].includes(st));
-  $("obanner").classList.toggle("bad", st === "cancelled");
-  $("obanner").classList.toggle("show", seen !== key && !orderInView);
-  $("obClose").onclick = () => { try { localStorage.setItem("cc_seen", key); } catch {} $("obanner").classList.remove("show"); };
-}
-$("obView").onclick = () => $("obClose").click();
-let unwatch = null;
-function watch(code, quiet){
-  if (unwatch) { unwatch(); unwatch = null; }
-  if (!store) return;
-  unwatch = store.watchOrder(code, o => {
-    if (o === undefined){ if (!quiet) $("tErr").textContent = "Couldn't check right now. Refresh the page and try again."; return; }
-    if (!o){ if (!quiet) $("tErr").textContent = `No order matches ${code}. Check the code and try again.`; return; }
-    $("tErr").textContent = ""; renderTrack(code, o); bannerFor(o);
-  });
-}
-$("trackForm").onsubmit = e => {
-  e.preventDefault();
-  const code = $("code").value.trim().toUpperCase(); $("tErr").textContent = ""; $("tResult").innerHTML = "";
-  if (!code){ $("tErr").textContent = "Enter your order code, like CC-7F3KQ2."; return; }
-  if (!store){ $("tErr").textContent = "Still connecting. Try again in a moment."; return; }
-  watch(code, false);
-};
 
 /* ---------- motion ---------- */
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => {
@@ -1032,15 +635,12 @@ function onScroll(){
 addEventListener("scroll", onScroll, { passive: true });
 
 /* ---------- start ---------- */
-renderContent(); renderBatches(); renderMenu(); update(); onScroll(); observeReveals();
-try { const last = localStorage.getItem("cc_last"); if (last) $("code").value = last; } catch {}
+renderContent(); renderBatches(); renderMenu(); onScroll(); observeReveals();
 try {
   store = await firebaseStore();
-  try { const last = localStorage.getItem("cc_last"); if (last) watch(last, true); } catch {}
   store.watchShop(data => {
     if (data && Array.isArray(data.products) && data.products.length){ shop = data; live = true; }
-    shop.products.forEach((p, i) => { if (p.off) for (const k of Object.keys(cart)) if (k === "p"+i || k.startsWith("p"+i+"|")) delete cart[k]; });
-    renderAnnounce(); renderBatches(); renderMenu(); update();
+    renderAnnounce(); renderBatches(); renderMenu();
   });
 } catch(e){ console.error(e); }
 </script>
