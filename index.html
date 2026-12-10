@@ -81,6 +81,8 @@ body.has-annc main{padding-top:40px}
 .hero{position:relative;overflow:clip}
 .hero h1 span{display:block}
 .hero .lead{margin:22px 0 30px}
+.hero-photo{display:none}
+.stamp{display:none}
 .hero-art{position:relative;aspect-ratio:1;width:min(460px,80vw);justify-self:center}
 .dial{position:absolute;inset:8%;border-radius:50%;overflow:hidden;box-shadow:0 40px 80px -40px rgba(47,70,48,.55)}
 .dial img{width:100%;height:100%;object-fit:cover;animation:spin 90s linear infinite}
@@ -197,7 +199,6 @@ footer a:hover{text-decoration:underline}
 footer small{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:22px;font-size:14px}
 @media (max-width:700px){footer .wrap{grid-template-columns:1fr}footer .links{justify-content:flex-start}}
 
-.rv{opacity:1}
 @media (max-width:700px){section{padding:64px 0}h2{font-size:clamp(30px,8vw,40px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -260,52 +261,115 @@ body.has-bar footer{padding-bottom:110px}
 @media (min-width:821px){.fab{display:none}}
 
 
-/* THEME: menu board. Shop first: the menu is the page. */
-.t-board .nav{background:rgba(255,253,248,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-.t-board .hero{--o:1;padding:56px 0 44px;background:radial-gradient(60% 70% at 85% 40%,rgba(244,211,214,.6),transparent 70%),var(--milk)}
-.t-board .hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.t-board .hero h1{font-size:clamp(42px,5.6vw,78px);line-height:1}
-.t-board .hero-art{width:min(400px,100%)}
-.t-board .daysec{--o:2;padding:26px 0 30px;background:var(--paper);border-block:1px solid var(--line)}
-.t-board .menusec{--o:3;padding-top:64px}
-.t-board .marquee{--o:4}
-.t-board .how{--o:5;background:var(--forest)}
-.t-board .story{--o:6;background:var(--paper)}
-.t-board .pickup{--o:7}
-.t-board .faqsec{--o:8}
+/* THEME: market label. Packaging-inspired: framed labels, stamps, a chalkboard price list. */
+.t-label{background:var(--milk) radial-gradient(rgba(47,70,48,.07) 1px,transparent 1.3px) 0 0/18px 18px}
+.t-label .nav{background:var(--milk);border-bottom:3px double var(--forest)}
+.t-label h2{text-transform:uppercase;letter-spacing:.04em;font-size:clamp(30px,4.2vw,48px)}
+.t-label .sec-head{text-align:center}
+.t-label .sec-head .lead{margin:14px auto 0}
+.t-label .sec-head h2::after{content:"";display:block;width:120px;margin:16px auto 0;border-bottom:4px double var(--forest)}
 
-.t-board .menusec .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 40px;flex-wrap:wrap;border-bottom:2px solid var(--forest);padding-bottom:18px;margin-bottom:0}
-.t-board .menusec .sec-head .lead{max-width:30em;font-size:16px}
-.t-board .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
-.t-board .prod{display:grid;grid-template-columns:124px minmax(0,1fr);gap:22px;padding:28px 0;border-bottom:1.5px dashed var(--sage-2);align-items:start}
-.t-board .prod .ph{aspect-ratio:1;border-radius:22px}
-.t-board .prod .deal{display:none}
-.t-board .prod h3{display:flex;flex:1;align-items:baseline;gap:10px;font-size:26px;min-width:0}
-.t-board .prod h3::after{content:"";flex:1;min-width:16px;border-bottom:2px dotted var(--sage);transform:translateY(-5px)}
-.t-board .flavors{margin-top:10px}
-.t-board .flv{padding:7px 0;border-top:0}
-@media (max-width:900px){.t-board .menu{grid-template-columns:1fr}}
+.t-label .hero{--o:1;padding:72px 0 80px}
+.t-label .hero-photo{display:block;position:absolute;inset:0;background:url(img/flatlay.jpg) center/cover}
+.t-label .hero-photo::after{content:"";position:absolute;inset:0;background:rgba(47,70,48,.35)}
+.t-label .hero-in{position:relative;display:grid;place-items:center}
+.t-label .hero-txt{position:relative;max-width:760px;text-align:center;background:var(--milk);border-radius:40px;padding:64px 56px 56px;box-shadow:0 0 0 2px var(--forest) inset,0 0 0 10px var(--milk) inset,0 0 0 11.5px var(--forest) inset,0 40px 80px -30px rgba(0,0,0,.45)}
+.t-label .hero h1{font-size:clamp(40px,5.4vw,70px);text-transform:uppercase;letter-spacing:.02em}
+.t-label .hero h1 span{font-size:.62em;color:var(--moss);margin-top:10px;letter-spacing:.08em}
+.t-label .hero .lead{margin:22px auto 30px}
+.t-label .ctas{justify-content:center}
+.t-label .hero-art{display:none}
+.t-label .stamp{display:grid;place-items:center;position:absolute;right:-46px;top:-46px;width:140px;height:140px;border-radius:50%;background:var(--blush);color:var(--forest);transform:rotate(-12deg);box-shadow:0 0 0 2px var(--forest) inset,0 0 0 7px var(--blush) inset,0 0 0 8.5px var(--forest) inset,0 14px 30px -14px rgba(0,0,0,.4)}
+.t-label .stamp svg{position:absolute;inset:0;width:100%;height:100%}
+.t-label .stamp text{font:800 13px var(--sans);letter-spacing:.14em;fill:var(--forest);text-transform:uppercase}
+.t-label .stamp b{font:400 17px/1.05 var(--serif);text-align:center;text-transform:uppercase}
+
+.t-label .daysec{--o:2;padding:56px 0 40px}
+.t-label .days-head{justify-content:center;text-align:center;flex-direction:column;align-items:center}
+.t-label .day{border:2px dashed var(--sage);border-radius:16px;background:var(--milk);text-align:center;position:relative}
+.t-label .day::before,.t-label .day::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--milk);border:2px dashed var(--sage)}
+.t-label .day::before{left:-11px;clip-path:inset(0 0 0 50%)}
+.t-label .day::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.t-label .day[aria-pressed="true"]{border-style:solid;border-color:var(--forest);background:var(--forest)}
+.t-label .day .left{justify-content:center}
+.t-label #boardNote{text-align:center}
+
+.t-label .menusec{--o:3;background:var(--forest);color:var(--milk);border-block:6px double var(--milk);margin:24px 0}
+.t-label .menusec h2,.t-label .menusec .prod h3,.t-label .menusec .price{color:var(--milk)}
+.t-label .menusec h2::after{border-color:var(--milk)}
+.t-label .menusec .lead,.t-label .menusec .size,.t-label .menusec .price small{color:#cfd6c6}
+.t-label .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 64px}
+.t-label .prod{display:grid;grid-template-columns:92px minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px dashed rgba(255,253,248,.25)}
+.t-label .prod .ph{aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px var(--forest),0 0 0 5px var(--milk)}
+.t-label .prod .deal,.t-label .prod .offtag{display:none}
+.t-label .prod h3{display:flex;flex:1;align-items:baseline;gap:10px;font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.t-label .prod h3::after{content:"";flex:1;min-width:16px;border-bottom:2px dotted rgba(255,253,248,.45);transform:translateY(-5px)}
+.t-label .flv{border-top:1px solid rgba(255,253,248,.14);padding:8px 0}
+.t-label .flv .fn{color:var(--milk)}
+.t-label .step button{background:transparent;border-color:rgba(255,253,248,.45);color:var(--milk)}
+.t-label .step button.add{background:var(--milk);border-color:var(--milk);color:var(--forest)}
+.t-label .step output{color:var(--milk)}
+.t-label .leftn{background:rgba(255,253,248,.12);color:var(--milk)}
+.t-label .setnote{color:var(--blush)}
+.t-label .setnote.ok{color:#cfe3c5}
+@media (max-width:900px){.t-label .menu{grid-template-columns:1fr}}
+
+.t-label .marquee{--o:4;background:var(--blush);color:var(--forest)}
+.t-label .marquee img{filter:none}
+.t-label .how{--o:5}
+.t-label .flow li::before{background:var(--blush);color:var(--forest);box-shadow:0 0 0 2px var(--forest) inset}
+.t-label .story{--o:6}
+.t-label .story-ph{border-radius:6px;background:#fff;padding:14px 14px 56px;transform:rotate(-2deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.45);overflow:visible}
+.t-label .story-ph::after{content:"Made fresh every evening";position:absolute;left:0;right:0;bottom:14px;text-align:center;font:400 20px var(--serif);color:var(--forest)}
+.t-label .story-ph .bg{position:absolute;inset:14px 14px 56px;background:url(img/stacks.jpg) center/cover;transform:none!important}
+.t-label .story-txt h2{text-transform:none;letter-spacing:0}
+.t-label .pickup{--o:7}
+.t-label .spot{border:2px solid var(--forest);border-radius:20px}
+.t-label .faqsec{--o:8}
+.t-label .faqsec h2{text-align:left}
 @media (max-width:700px){
-  .t-board .hero{padding:36px 0 28px}
-  .t-board .hero-in{grid-template-columns:1fr}
-  .t-board .hero-art{display:none}
-  .t-board .hero .lead{margin:16px 0 22px;font-size:16px}
-  .t-board .prod{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:22px 0}
-  .t-board .prod .ph{border-radius:16px}
-  .t-board .prod h3{font-size:22px}
-  .t-board .prod .price{font-size:21px}
+  .t-label .hero{padding:48px 0 56px}
+  .t-label .hero-txt{padding:52px 24px 34px;border-radius:28px}
+  .t-label .stamp{width:96px;height:96px;right:-6px;top:-30px}
+  .t-label .stamp text{font-size:15px}
+  .t-label .stamp b{font-size:13px}
+  .t-label .prod{grid-template-columns:72px minmax(0,1fr);gap:16px}
+  .t-label .prod h3{font-size:20px}
 }
 
-.t-board .how h2,.t-board .how .flow li b{color:var(--milk)}
-.t-board .how .lead,.t-board .how .flow li{color:#cfd6c6}
-.t-board .how .flow li::before{background:var(--blush);color:var(--forest)}
-.t-board .how .flow li:not(:last-child)::after{background:rgba(255,253,248,.25)}
-.t-board .how .chat-btns .btn{background:var(--milk);color:var(--forest)}
-.t-board .how .phone{box-shadow:0 50px 90px -40px rgba(0,0,0,.6)}
+/* subtle motion: one entrance, gentle reveals, nothing that loops fast */
+@media (prefers-reduced-motion:no-preference){
+  .t-label .hero-photo{animation:kb 18s var(--ease) both}
+  .t-label .hero-txt{animation:labelIn 1s var(--ease) .1s both}
+  .t-label .stamp{animation:stampIn .9s cubic-bezier(.3,1.5,.5,1) .7s both}
+  .t-label .stamp svg{animation:spin 60s linear infinite}
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d-1{transition-delay:.1s}.rv.d-2{transition-delay:.2s}
+  .menu .prod{animation:rowIn .6s var(--ease) both}
+  .menu .prod:nth-child(2){animation-delay:.06s}.menu .prod:nth-child(3){animation-delay:.12s}.menu .prod:nth-child(4){animation-delay:.18s}.menu .prod:nth-child(5){animation-delay:.24s}
+  .t-label .day{transition:transform .25s var(--ease),border-color .2s,background .2s}
+  .t-label .day:hover{transform:translateY(-3px)}
+  .phone.in .bubbles p{animation:bub .5s var(--ease) both}
+  .phone.in .bubbles p:nth-child(2){animation-delay:.6s}.phone.in .bubbles p:nth-child(3){animation-delay:1.1s}.phone.in .bubbles p:nth-child(4){animation-delay:1.7s}.phone.in .bubbles p:nth-child(5){animation-delay:2.3s}
+  .step output{transition:transform .2s var(--ease)}
+  .t-label .story-ph{transition:transform .6s var(--ease)}
+  .t-label .story-ph:hover{transform:rotate(0deg) scale(1.01)}
+}
+@keyframes kb{from{transform:scale(1.08)}to{transform:none}}
+@keyframes labelIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes stampIn{from{opacity:0;transform:rotate(-40deg) scale(1.4)}to{opacity:1;transform:rotate(-12deg)}}
+@keyframes rowIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes bub{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .t-label .story-ph.rv{transform:rotate(-2deg) translateY(24px)}
+  .t-label .story-ph.rv.in{transform:rotate(-2deg)}
+  .t-label .story-ph.rv.in:hover{transform:rotate(0deg) scale(1.01)}
+}
 
 </style>
 </head>
-<body class="t-board">
+<body class="t-label">
 
 <div class="ribbon" id="annc" hidden><div class="wrap"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><p id="anncText"></p></div></div>
 
@@ -319,8 +383,10 @@ body.has-bar footer{padding-bottom:110px}
 
 <main id="top">
   <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-photo" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-txt">
+        <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="sp" d="M100 100m-78 0a78 78 0 1 1 156 0a78 78 0 1 1-156 0"/></defs><text><textPath href="#sp">small batch ♥ homemade ♥ made fresh ♥ pre-order ♥</textPath></text></svg><b>Mon<br>Wed<br>Fri</b></div>
         <h1 id="heroTitle">Naturally cultured. <span>Naturally good.</span></h1>
         <p class="lead" id="heroLead"></p>
         <div class="ctas"><a class="btn" href="#menu">Start your order</a><a class="btn line chatlink" href="#how">Message us</a></div>
@@ -334,7 +400,7 @@ body.has-bar footer{padding-bottom:110px}
 
   <section class="daysec" aria-labelledby="batchTitle">
     <div class="wrap">
-      <div class="days-head"><h2 id="batchTitle">Order for</h2><p class="cutoff">Pre-order only. Order by 5 PM the day before.</p></div>
+      <div class="days-head rv"><h2 id="batchTitle">Order for</h2><p class="cutoff">Pre-order only. Order by 5 PM the day before.</p></div>
       <div class="days" id="days" aria-live="polite" role="group" aria-label="Choose a delivery day"></div>
       <p class="note" id="boardNote"></p>
     </div>
@@ -344,14 +410,14 @@ body.has-bar footer{padding-bottom:110px}
 
   <section class="menusec" id="menu" aria-labelledby="menuTitle">
     <div class="wrap">
-      <div class="sec-head"><h2 id="menuTitle">The menu</h2><p class="lead">Tap + to pick what you'd like, then send your order to us on Messenger. Everything is made to order.</p></div>
+      <div class="sec-head rv"><h2 id="menuTitle">The menu</h2><p class="lead">Tap + to pick what you'd like, then send your order to us on Messenger. Everything is made to order.</p></div>
       <div class="menu" id="menuList"></div>
     </div>
   </section>
 
   <section class="how" id="how" aria-labelledby="howTitle">
     <div class="wrap how-grid">
-      <div>
+      <div class="rv">
         <h2 id="howTitle">Order in a message</h2>
         <p class="lead">No forms, no accounts. Chat with us like you would a friend who makes yogurt.</p>
         <ol class="flow">
@@ -361,7 +427,7 @@ body.has-bar footer{padding-bottom:110px}
         </ol>
         <div class="chat-btns" id="chatBtns"></div>
       </div>
-      <figure class="phone" aria-label="Example order chat">
+      <figure class="phone rv d-1" aria-label="Example order chat">
         <div class="phone-top"><img src="img/mark.png" alt=""><div><b>Culture Co.</b><span>Usually replies in the evening</span></div></div>
         <div class="bubbles">
           <p class="me">Hi! Can I get 2 strawberry tubs and a set of 3 drinks for Friday? House pickup please.</p>
@@ -376,8 +442,8 @@ body.has-bar footer{padding-bottom:110px}
 
   <section class="story" id="story" aria-labelledby="storyTitle">
     <div class="wrap story-in">
-      <div class="story-ph"><div class="bg" id="storyBg" role="img" aria-label="Stacked tubs of strawberry, plain and blueberry cultured yogurt outdoors"></div></div>
-      <div class="story-txt">
+      <div class="story-ph rv"><div class="bg" id="storyBg" role="img" aria-label="Stacked tubs of strawberry, plain and blueberry cultured yogurt outdoors"></div></div>
+      <div class="story-txt rv d-1">
         <img class="mk" src="img/mark.png" alt="">
         <h2 id="storyTitle">Homemade in small batches, made fresh every evening.</h2>
         <div id="storyText"></div>
@@ -388,8 +454,8 @@ body.has-bar footer{padding-bottom:110px}
 
   <section class="pickup" id="pickup" aria-labelledby="pickupTitle">
     <div class="wrap">
-      <div class="sec-head"><h2 id="pickupTitle">Where to pick up</h2><p class="lead">Pickup is free. Tell us your spot when you order, and we'll let you know when it's ready.</p></div>
-      <div class="spots">
+      <div class="sec-head rv"><h2 id="pickupTitle">Where to pick up</h2><p class="lead">Pickup is free. Tell us your spot when you order, and we'll let you know when it's ready.</p></div>
+      <div class="spots rv d-1">
         <article class="spot">
           <iframe title="Map to Culture Co. office pickup" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=6.744836,125.363372&amp;z=16&amp;output=embed"></iframe>
           <div class="sb"><h3>Office pickup</h3>
@@ -411,8 +477,8 @@ body.has-bar footer{padding-bottom:110px}
 
   <section class="faqsec" id="faq" aria-labelledby="faqTitle">
     <div class="wrap faq-grid">
-      <div><h2 id="faqTitle">Questions</h2><div id="askWrap"></div></div>
-      <div class="faq" id="faqList"></div>
+      <div class="rv"><h2 id="faqTitle">Questions</h2><div id="askWrap"></div></div>
+      <div class="faq rv d-1" id="faqList"></div>
     </div>
   </section>
 </main>
