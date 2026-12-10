@@ -1506,7 +1506,7 @@ function ccDate(txt){
   return ymd(d);
 }
 function ccParse(text){
-  var out={items:[],unknown:[],date:'',mode:'',spot:'',addr:''};
+  var out={items:[],unknown:[],date:'',mode:'',spot:'',addr:'',phone:''};
   String(text||'').split(/\r?\n/).forEach(function(raw){
     var line=raw.trim();if(!line)return;
     var m=/^[•*\-–]?\s*(?:(\d+)\s*sets?\s*of\s*(\d+)|(\d+)\s*[x×])\s+(.+?)\s*(?:\(([^)]*)\))?\s*$/i.exec(line);
@@ -1519,6 +1519,7 @@ function ccParse(text){
     }
     var d=/^(?:day|date)\s*:\s*(.+)$/i.exec(line);if(d){out.date=ccDate(d[1]);return;}
     var dl=/^delivery(?:\s*to)?\s*:?\s*(.*)$/i.exec(line);if(dl){out.mode='delivery';out.addr=dl[1].replace(/\(my address\)/i,'').trim();return;}
+    var ph=/^(?:phone|mobile|number)\s*:\s*(.+)$/i.exec(line);if(ph){out.phone=ph[1].trim();return;}
     var pk=/^(office|house)\s+pickup/i.exec(line);if(pk){out.mode='pickup';out.spot=pk[1].charAt(0).toUpperCase()+pk[1].slice(1).toLowerCase()+' pickup';}
   });
   return out;
@@ -1529,7 +1530,7 @@ function ccFill(){
   $('rCustomer').value=name;
   if(r.date){var sel=$('rDate'),has=[].some.call(sel.options,function(o){return o.value===r.date;});if(!has){var op=document.createElement('option');op.value=r.date;op.textContent=longDate(r.date);sel.appendChild(op);}sel.value=r.date;}
   $('rMode').value=r.mode==='delivery'?'delivery':'pickup';$('rFee').value='';syncMode('r');
-  $('rNote').value=[r.spot,r.addr?'Address: '+r.addr:''].filter(Boolean).join(' · ');
+  $('rNote').value=[r.spot,r.addr?'Address: '+r.addr:'',r.phone?'Phone: '+r.phone:''].filter(Boolean).join(' · ');
   rcart=[];r.items.forEach(function(it){addLine(rcart,it);});
   $('rProduct').value='';$('rQty').value=1;$('rPrice').value='';FL.r={};renderFlv('r');overConfirm=false;
   renderResCart();
