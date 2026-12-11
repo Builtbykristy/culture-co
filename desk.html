@@ -613,42 +613,6 @@ table.t thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:600}
 
   <!-- PRE-ORDERS -->
   <section class="tab" id="tab-reserve" hidden>
-    <div class="card" id="webCard" hidden>
-      <div class="cardhead"><h2>Online orders</h2><span class="pill acc" id="webCount"></span></div>
-      <p class="muted small">New orders from your website. Check the date, then approve to add them to your orders and stock. The customer sees the date when they track their order.</p>
-      <div id="webNotes" style="display:flex;flex-direction:column;gap:10px"></div>
-      <div id="webList" style="display:flex;flex-direction:column;gap:12px"></div>
-    </div>
-    <div class="card" id="histCard" hidden>
-      <details id="histBox"><summary><span>Order history <span class="muted small" id="histCount"></span></span></summary><div class="inner">
-        <p class="muted small">Every order from your website, newest first, including the ones you declined.</p>
-        <div class="chips" id="histPeriod" role="group" aria-label="Period"></div>
-        <div id="histSum"></div>
-        <div class="chips" id="histFilter" role="group" aria-label="Show"></div>
-        <input type="search" id="histQ" placeholder="Search name, phone or order #" autocomplete="off" style="font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)">
-        <div id="histList"></div>
-        <div class="actions"><button type="button" class="btn small quiet" data-act="histmore" id="histMore" hidden>Show older orders</button><button type="button" class="btn small quiet" data-act="histcsv">Download CSV</button></div>
-      </div></details>
-    </div>
-    <div class="card" id="annCard">
-      <div class="cardhead"><h2>Announcement on the website</h2><span class="pill" id="annPill"></span></div>
-      <p class="muted small">Shows at the top of your website, for example when you take time off. Set the break dates to pause pre-orders for those days.</p>
-      <div class="form">
-        <div class="field"><label for="annFrom">Break from</label><input type="date" id="annFrom"></div>
-        <div class="field"><label for="annTo">Break until</label><input type="date" id="annTo"></div>
-        <div class="field"><label>Pre-orders</label><label style="display:flex;gap:8px;align-items:center;min-height:42px;font-size:15px;color:var(--ink);font-weight:500;letter-spacing:0"><input id="annPause" type="checkbox" checked> Pause delivery days in the break</label></div>
-      </div>
-      <div class="field"><label for="annText">Message</label><textarea id="annText" rows="5" style="width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical" placeholder="We're taking a short break..."></textarea></div>
-      <div class="actions"><button type="button" class="btn small" data-act="annsave">Save and show</button><button type="button" class="btn small quiet" data-act="annfill">Write it for me</button><button type="button" class="btn small quiet" data-act="annoff" id="annOff">Remove</button></div>
-      <p class="muted small" id="annStatus"></p>
-    </div>
-    <div class="card" id="availCard">
-      <div class="cardhead"><h2>Available on the website</h2><span class="pill" id="availCount"></span></div>
-      <p class="muted small">Switch a product off when you can't make it. Customers see it marked unavailable on the website and can't order it until you switch it back on.</p>
-      <div id="availList"></div>
-    </div>
-    <div class="tiles" id="resTiles"></div>
-
     <div class="card" id="chatCard">
       <div class="cardhead"><h2>Add a chat order</h2></div>
       <p class="muted small">Paste the order a customer sent you on Messenger. Desk fills in the New order form below so you only check it and save.</p>
@@ -687,6 +651,8 @@ table.t thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:600}
       </form>
     </div>
 
+    <div class="tiles" id="resTiles"></div>
+
     <div class="card">
       <h2>Orders</h2>
       <div class="chips" id="resFilter" role="group" aria-label="Show">
@@ -698,6 +664,40 @@ table.t thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:600}
       <div id="resList"></div>
     </div>
 
+    <div class="card" id="webCard" hidden>
+      <div class="cardhead"><h2>Online orders</h2><span class="pill acc" id="webCount"></span></div>
+      <p class="muted small">New orders from your website. Check the date, then approve to add them to your orders and stock. The customer sees the date when they track their order.</p>
+      <div id="webNotes" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div id="webList" style="display:flex;flex-direction:column;gap:12px"></div>
+    </div>
+    <div class="card" id="histCard" hidden>
+      <details id="histBox"><summary><span>Order history <span class="muted small" id="histCount"></span></span></summary><div class="inner">
+        <p class="muted small">Every order from your website, newest first, including the ones you declined.</p>
+        <div class="chips" id="histPeriod" role="group" aria-label="Period"></div>
+        <div id="histSum"></div>
+        <div class="chips" id="histFilter" role="group" aria-label="Show"></div>
+        <input type="search" id="histQ" placeholder="Search name, phone or order #" autocomplete="off" style="font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)">
+        <div id="histList"></div>
+        <div class="actions"><button type="button" class="btn small quiet" data-act="histmore" id="histMore" hidden>Show older orders</button><button type="button" class="btn small quiet" data-act="histcsv">Download CSV</button></div>
+      </div></details>
+    </div>
+    <div class="card" id="annCard">
+      <div class="cardhead"><h2>Announcement on the website</h2><span class="pill" id="annPill"></span></div>
+      <p class="muted small">Shows at the top of your website, for example when you take time off. Set the break dates to pause pre-orders for those days.</p>
+      <div class="form">
+        <div class="field"><label for="annFrom">Break from</label><input type="date" id="annFrom"></div>
+        <div class="field"><label for="annTo">Break until</label><input type="date" id="annTo"></div>
+        <div class="field"><label>Pre-orders</label><label style="display:flex;gap:8px;align-items:center;min-height:42px;font-size:15px;color:var(--ink);font-weight:500;letter-spacing:0"><input id="annPause" type="checkbox" checked> Pause delivery days in the break</label></div>
+      </div>
+      <div class="field"><label for="annText">Message</label><textarea id="annText" rows="5" style="width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical" placeholder="We're taking a short break..."></textarea></div>
+      <div class="actions"><button type="button" class="btn small" data-act="annsave">Save and show</button><button type="button" class="btn small quiet" data-act="annfill">Write it for me</button><button type="button" class="btn small quiet" data-act="annoff" id="annOff">Remove</button></div>
+      <p class="muted small" id="annStatus"></p>
+    </div>
+    <div class="card" id="availCard">
+      <div class="cardhead"><h2>Available on the website</h2><span class="pill" id="availCount"></span></div>
+      <p class="muted small">Switch a product off when you can't make it. Customers see it marked unavailable on the website and can't order it until you switch it back on.</p>
+      <div id="availList"></div>
+    </div>
     <div class="card" id="packCard">
       <div class="cardhead"><h2>Packing list</h2><button type="button" class="btn small quiet" data-act="packcopy">Copy list</button></div>
       <div class="cardhead">
