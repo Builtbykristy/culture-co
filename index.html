@@ -27,7 +27,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip;scrollbar-color:var(--sage) var(--paper)}
-body{margin:0;background:var(--milk);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--milk);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 ::selection{background:var(--blush);color:var(--forest)}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -63,7 +63,7 @@ body.has-annc main{padding-top:40px}
 .nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--ink-2)}
 .nav nav a:hover{color:var(--forest)}
 .nav.solid{background:rgba(255,253,248,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-@media (max-width:860px){.nav nav{display:none}.nav .chatlink{margin-left:auto}}
+@media (max-width:860px){html{scroll-padding-top:124px}.nav .wrap{flex-wrap:wrap;height:auto;row-gap:0;padding-top:10px}.nav .chatlink{margin-left:auto}.nav nav{order:3;flex-basis:100%;margin:0 -20px;padding:4px 20px 10px;gap:20px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.nav nav::-webkit-scrollbar{display:none}.nav nav a{font-size:14px}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:15px 26px;font:700 15px var(--sans);cursor:pointer;text-decoration:none;background:var(--forest);color:var(--milk);transition:background .2s,transform .2s var(--ease)}
