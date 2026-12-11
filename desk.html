@@ -76,10 +76,14 @@ p{margin:0}
 .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px}
 @media (min-width:760px){
   body{padding-block:32px 56px}
-  .nav{position:static;background:none;border:0;border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0}
-  .nav button{flex-direction:row;gap:8px;font-size:14px;padding:10px 14px;border-radius:8px 8px 0 0}
-  .nav button[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--accent)}
-  .badge{position:static;margin-left:2px}
+  .app{max-width:1060px;display:grid;grid-template-columns:184px minmax(0,1fr);column-gap:28px;row-gap:0;align-items:start}
+  .app>*{grid-column:2;margin-bottom:16px}
+  .app>.nav{grid-column:1;grid-row:1/span 40;position:sticky;top:24px;margin:0;max-height:calc(100vh - 48px);overflow:auto;
+    background:var(--surface);border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;gap:2px;padding:10px}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;font-size:14.5px;padding:11px 12px;border-radius:12px;width:100%}
+  .nav button:hover{background:var(--bg);color:var(--ink)}
+  .nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+  .badge{position:static;margin-left:auto}
 }
 
 .tab{display:flex;flex-direction:column;gap:16px}
