@@ -428,6 +428,14 @@ table.t thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:600}
       <div class="cardhead"><h2>Who still owes you</h2><span class="pill warn" id="todayOweTot" hidden></span></div>
       <div id="todayOwes"></div>
     </div>
+    <div class="card" id="alertCard">
+      <details id="alertHelp"><summary>Phone alerts when Desk is closed <span class="pill" id="alertPill"></span></summary><div class="inner">
+        <p class="small">"Make a batch" reminders also go to the free <b>ntfy</b> app, even when Desk is closed. Install ntfy (Play Store or App Store), tap +, and subscribe to your private topic below.</p>
+        <div class="actions"><code id="alertTopic" style="font-size:14px;overflow-wrap:anywhere"></code><button type="button" class="btn small quiet" data-act="topiccopy" id="topicCopyBtn">Copy topic</button><button type="button" class="btn small quiet" data-act="topictest" id="topicTestBtn">Send a test</button></div>
+        <div class="actions"><button type="button" class="btn small" data-act="topicnew" id="topicNewBtn">Make a new private topic</button><button type="button" class="btn small quiet" data-act="topicoff" id="topicOffBtn">Turn alerts off</button></div>
+        <p class="muted small">Your topic is saved in your Desk settings, not in the website's code. Anyone who knows it can read your alerts, so don't share it. After making a new one, subscribe to it again in ntfy.</p>
+      </div></details>
+    </div>
   </section>
 
   <!-- PRODUCTION -->
@@ -606,11 +614,6 @@ table.t thead th{border-top:0;font-size:12px;color:var(--muted);font-weight:600}
       <p class="muted small">New orders from your website. Check the date, then approve to add them to your orders and stock. The customer sees the date when they track their order.</p>
       <div id="webNotes" style="display:flex;flex-direction:column;gap:10px"></div>
       <div id="webList" style="display:flex;flex-direction:column;gap:12px"></div>
-      <details id="alertHelp"><summary>Phone alerts when Desk is closed</summary><div class="inner">
-        <p class="small">New orders and "make a batch" alerts also go to the free <b>ntfy</b> app, even when Desk is closed. Install ntfy (Play Store or App Store), tap +, and subscribe to this topic:</p>
-        <div class="actions"><code id="alertTopic" style="font-size:14px;overflow-wrap:anywhere"></code><button type="button" class="btn small quiet" data-act="topiccopy">Copy topic</button><button type="button" class="btn small quiet" data-act="topictest">Send a test</button></div>
-        <p class="muted small">Keep the topic private. Anyone who knows it can see your order alerts.</p>
-      </div></details>
     </div>
     <div class="card" id="histCard" hidden>
       <details id="histBox"><summary><span>Order history <span class="muted small" id="histCount"></span></span></summary><div class="inner">
@@ -905,6 +908,7 @@ var owesNames=[];
 function applySettings(d){
   var fresh=defaults();
   S=merge(fresh,d||{});
+  ALERT_TOPIC=typeof S.alertTopic==='string'?S.alertTopic:'';if(typeof renderAlertTopic==='function')renderAlertTopic();
   if(!d||d.stepsVersion!==2){S.steps=fresh.steps;S.prodDays=fresh.prodDays;S.packDays=fresh.packDays;S.stepsVersion=2;}
   if(!Array.isArray(S.steps)||!S.steps.length)S.steps=fresh.steps;
   /* evening routine: start batches at 7 PM and pack at 7 PM the evening before each pack-for day */
@@ -1481,6 +1485,7 @@ function renderToday(){
   $('todayOweTot').hidden=!(owed>0);$('todayOweTot').textContent=money(owed);
   var b=$('todayBadge');b.hidden=!due.length;b.textContent=due.length;
   resAdd=saved.a;resEdit=saved.e;resMove=saved.m;
+  renderAlertTopic();
 }
 
 /* ---------- add a chat order: read the message a customer sent on Messenger ---------- */
@@ -3213,8 +3218,10 @@ window.addEventListener('offline',function(){toast('Offline. Changes are saved a
 /* ---------- website link (online orders + shop menu and stock) ---------- */
 var web=null,webOrders=[],webFirst=true,webPub='',webPubTimer=null,webDecline={},webSel={};
 var WEB_STATUS_NOTE='Online',webNotes=[],histReopened={};
-/* same ntfy topic as orderAlertTopic in index.html: alerts reach the ntfy app even when Desk is closed */
-var ALERT_TOPIC='cultureco-yl4c1ni80jlc';
+/* private ntfy topic, kept in Desk settings (S.alertTopic) so it is not in the public code */
+var ALERT_TOPIC='';
+function renderAlertTopic(){var at=$('alertTopic');if(!at)return;var on=!!ALERT_TOPIC;at.textContent=on?ALERT_TOPIC:'No topic yet';$('alertPill').textContent=on?'On':'Off';$('alertPill').className='pill '+(on?'good':'');$('topicCopyBtn').hidden=$('topicTestBtn').hidden=$('topicOffBtn').hidden=!on;$('topicNewBtn').textContent=on?'Make a new private topic':'Turn on phone alerts';}
+function newTopic(){var c='abcdefghijkmnpqrstuvwxyz23456789',a=new Uint32Array(20),t='cc-';crypto.getRandomValues(a);for(var i=0;i<a.length;i++)t+=c[a[i]%c.length];return t;}
 function webSiteUrl(){return location.origin+location.pathname.replace(/[^/]*$/,'');}
 function longDate(d){return parseYmd(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
 function webMsg(n){
@@ -3708,6 +3715,8 @@ document.addEventListener('click',function(e){
   else if(a==='histreopen')histReopen(b.dataset.id);
   else if(a==='histdel')histDelete(b.dataset.id);
   else if(a==='topiccopy')copyText(ALERT_TOPIC,'Topic copied. Paste it in the ntfy app.');
+  else if(a==='topicnew'){S.alertTopic=newTopic();ALERT_TOPIC=S.alertTopic;saveSettings();renderAlertTopic();copyText(ALERT_TOPIC,'New topic made and copied. Subscribe to it in ntfy.');}
+  else if(a==='topicoff'){S.alertTopic='';ALERT_TOPIC='';saveSettings();renderAlertTopic();toast('Phone alerts are off.');}
   else if(a==='topictest'){ntfySend('Test alert from Desk','If you see this on your phone, order alerts are working.','white_check_mark').then(function(){toast('Test sent. Check the ntfy app.');});}
 });
 $('histQ').addEventListener('input',function(){hist.q=this.value;renderHist();});
@@ -3720,7 +3729,7 @@ $('histBox').addEventListener('toggle',function(){if(this.open&&!hist.on)histLis
 
 window.deskConnect=function(adapter,fs){
   web={fs:fs};
-  var at=$('alertTopic');if(at)at.textContent=ALERT_TOPIC;
+  renderAlertTopic();
   setTimeout(function(){needReady=true;needCheck();},15000);
   loadCustNotes();renderWebNotes();renderAlertsBtn();renderInstallBtn();
   connectDb(adapter);
